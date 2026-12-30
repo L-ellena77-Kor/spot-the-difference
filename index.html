@@ -133,6 +133,19 @@ button{font-family:inherit;cursor:pointer;border:none;color:inherit}
 @media (orientation:portrait){.resWrap{flex-direction:column;overflow:auto;max-height:96vh}.resImg svg{max-height:52vh}.intro{flex-direction:column;overflow:auto;max-height:96vh}.intro>.card{max-width:none!important}}
 @media (max-width:700px){.rules div{font-size:3.4vw!important}.xtxt{font-size:5vw!important}.xex svg{width:19vw!important;height:19vw!important}.badge .tt,.badge .st{display:none}.badge{padding:4px 8px}.timer{min-width:16px;height:18px}.sec{min-width:0}.dots span{width:11px;height:11px;border-width:2px}.dots{gap:3px}#muteBtn{padding:2px 6px!important;font-size:17px!important}.hud{padding:6px 64px 4px 8px}.hrow{gap:6px}.g17{grid-template-columns:repeat(9,1fr)}.g11{grid-template-columns:repeat(6,1fr)}.pick{padding:6px 0}.big{padding:10px 26px}#fsBtn{width:44px;height:44px;font-size:22px}.ticker{font-size:13px}}
 @media (max-height:500px){.title{font-size:32px}.subtitle{margin:2px 0 6px}.card{padding:10px}.lab{margin:2px 0 4px}}
+/* 안내 문구는 그림을 가리지 않게 위쪽 줄에 */
+.toast{top:auto;left:auto;right:76px;top:46px;transform:none;font-size:clamp(14px,1.7vw,21px);padding:5px 16px;background:#ffd166;color:#1b1b2f}
+/* 크롬북처럼 낮은 화면에서도 시작 버튼까지 보이게 */
+#login,#intro,#result{overflow:auto;justify-content:safe center}
+#final>.lab{font-size:clamp(15px,4vw,28px)!important;white-space:nowrap}
+@media (orientation:landscape) and (max-height:860px){
+ .title{font-size:clamp(26px,8.4vh,66px)}.subtitle{font-size:clamp(14px,3.2vh,24px);margin:2px 0 1.2vh}
+ #login{padding:8px 16px}#login .card{padding:1.4vh 24px}#login .lab{font-size:clamp(15px,2.8vh,22px);margin:0 0 .6vh!important}#login .grid,#login .units{margin-bottom:1vh;gap:6px}
+ #login .pick{padding:.7vh 0;font-size:clamp(15px,3vh,24px)}#login .big{margin-top:.6vh;padding:1.1vh 40px;font-size:clamp(20px,4vh,32px)}#login .ghost{margin-top:.8vh;padding:.8vh 20px;font-size:clamp(14px,2.6vh,20px)}
+ #intro{padding:8px 16px}#intro .card{padding:1.8vh 28px}.rnum{font-size:clamp(34px,9vh,76px);float:left;margin-right:18px}#iStars{font-size:clamp(20px,5vh,36px);line-height:9vh}.stitle{clear:both;font-size:clamp(24px,5.6vh,42px);margin:.4vh 0 .8vh}
+ #intro .rules div{font-size:clamp(14px,2.9vh,22px)}#intro .xtip{margin-top:1vh;padding:.8vh 14px}#intro .xex svg{width:11vh;height:11vh}#intro .xtxt{font-size:clamp(18px,4vh,30px)}#intro .myline{margin-top:1vh!important;font-size:clamp(15px,2.8vh,22px)!important}#intro .big{margin-top:1vh;padding:1.3vh 40px;font-size:clamp(20px,4.4vh,34px)}
+}
+@media (max-width:700px){.toast{right:62px;top:42px;font-size:14px;padding:4px 10px}}
 </style>
 </head>
 <body>

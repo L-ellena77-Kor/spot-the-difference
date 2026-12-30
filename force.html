@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>달라진 그림을 찾아라! — 여러 가지 힘</title>
-<meta name="claude:search" content="중1 과학 5단원 힘의 작용(힘의 평형, 중력, 탄성력, 마찰력, 부력)을 애니메이션풍 만화로 그린 기억력 틀린 그림 찾기 게임. 원본 그림을 먼저 외운 뒤 달라진 그림에서 다른 곳 5개를 펜으로 ×표시하고, 다섯 판 동안 점수를 쌓는다. 어두운 배경에 실시간 TOP 5 랭킹이 보인다.">
+<title>달라진 그림을 찾아라! — 5단원 힘의 작용</title>
+<meta name="claude:search" content="중1 과학 5단원 힘의 작용을 애니메이션풍 만화로 그린 기억력 틀린 그림 찾기 게임. 첫 화면에서 중단원(1. 여러 가지 힘, 2. 힘과 물체의 운동)을 고르고, 원본 그림을 외운 뒤 달라진 곳 5개에 ×표시하며 다섯 판을 한다. 어두운 배경에 실시간 TOP 5 랭킹이 보인다.">
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -37,10 +37,18 @@ button{font-family:inherit;cursor:pointer;border:none;color:inherit}
 .ghost{font-size:clamp(16px,1.8vw,22px);padding:10px 20px;border-radius:14px;background:var(--panel2);border:2px solid var(--line);margin-top:12px}
 .row{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
 
+/* 중단원 고르기 */
+.ucards{flex:1;min-height:0;width:min(1700px,100%);display:flex;gap:18px;margin-bottom:26px}
+.ucard{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--panel);border:3px solid var(--line);border-radius:26px;overflow:hidden;padding:0}
+.ucard:hover,.ucard:focus-visible{border-color:var(--yellow);outline:none}
+.ucard .up{flex:1;min-height:0;width:100%;overflow:hidden}.ucard .up svg{width:100%;height:100%;display:block}
+.ucard .un{font-size:clamp(24px,3.3vw,56px);color:var(--yellow);padding:12px 8px 0;white-space:nowrap}
+.ucard .ud{font-size:clamp(13px,1.55vw,26px);color:#d6dcff;padding:4px 8px 14px;white-space:nowrap}
+@media (orientation:portrait){.ucards{flex-direction:column;gap:12px}.ucard .un{font-size:min(7.4vw,54px);padding-top:8px}.ucard .ud{font-size:min(3.7vw,28px);padding-bottom:10px}}
 /* 이어하기 */
 #resume{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:#060918e6;padding:16px}
 #resume .card{width:min(720px,94vw);text-align:center}
-#resume .rt{font-size:clamp(26px,5vw,48px);color:var(--yellow);white-space:nowrap}
+#resume .rt{font-size:clamp(18px,4.2vw,40px);color:var(--yellow);white-space:nowrap}
 #resume .rs{font-size:clamp(17px,3.4vw,28px);margin-top:10px;white-space:nowrap}
 #resume .rw{font-size:clamp(14px,2.7vw,21px);margin-top:10px;color:#ff9f9f;white-space:nowrap}
 #net{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:90;display:none;background:#ef476f;color:#fff;padding:6px 18px;border-radius:12px;font-size:clamp(14px,2.4vw,20px);white-space:nowrap;pointer-events:none}
@@ -133,6 +141,7 @@ button{font-family:inherit;cursor:pointer;border:none;color:inherit}
 @media (orientation:portrait){.resWrap{flex-direction:column;overflow:auto;max-height:96vh}.resImg svg{max-height:52vh}.intro{flex-direction:column;overflow:auto;max-height:96vh}.intro>.card{max-width:none!important}}
 @media (max-width:700px){.rules div{font-size:3.4vw!important}.xtxt{font-size:5vw!important}.xex svg{width:19vw!important;height:19vw!important}.badge .tt,.badge .st{display:none}.badge{padding:4px 8px}.timer{min-width:16px;height:18px}.sec{min-width:0}.dots span{width:11px;height:11px;border-width:2px}.dots{gap:3px}#muteBtn{padding:2px 6px!important;font-size:17px!important}.hud{padding:6px 64px 4px 8px}.hrow{gap:6px}.g17{grid-template-columns:repeat(9,1fr)}.g11{grid-template-columns:repeat(6,1fr)}.pick{padding:6px 0}.big{padding:10px 26px}#fsBtn{width:44px;height:44px;font-size:22px}.ticker{font-size:13px}}
 @media (max-height:500px){.title{font-size:32px}.subtitle{margin:2px 0 6px}.card{padding:10px}.lab{margin:2px 0 4px}}
+@media (orientation:landscape) and (max-height:900px){#intro{padding:8px 16px}#intro .card{padding:min(2vh,16px) 22px}.rnum{display:inline-block;font-size:10vh;margin-right:18px}.stars{display:inline-block;font-size:5vh}.stitle{font-size:min(3.4vw,6vh);margin:2px 0 6px}#intro .rules{line-height:1.45}.rules div{font-size:min(2.1vw,3.4vh)!important}.xtip{margin-top:1vh;padding:.6vh 14px}.xex svg{width:11vh!important;height:11vh!important}.xex span{font-size:2.6vh}.xtxt{font-size:min(2.6vw,4.2vh)!important}#intro .myline{margin-top:.8vh!important;font-size:min(2.2vw,3.1vh)!important}#intro .big{padding:1.3vh 34px!important;margin-top:1.2vh;font-size:min(3vw,4.4vh)!important}}
 </style>
 </head>
 <body>
@@ -140,9 +149,16 @@ button{font-family:inherit;cursor:pointer;border:none;color:inherit}
 <button id="fsBtn" title="전체화면">⛶</button>
 
 <!-- 로그인 -->
-<section class="screen on" id="login">
+<section class="screen on" id="units">
   <div class="title">달라진 그림을 찾아라!</div>
-  <div class="subtitle">🍎 5단원 힘의 작용 · 1. 여러 가지 힘 🚢</div>
+  <div class="subtitle" style="margin-bottom:12px">5단원 힘의 작용 · 오늘 할 중단원을 고르세요</div>
+  <div class="ucards" id="ucards"></div>
+  <div class="copy">Copyright 2026 오효선</div>
+</section>
+
+<section class="screen" id="login">
+  <div class="title">달라진 그림을 찾아라!</div>
+  <div class="subtitle" id="lgSub"></div>
   <div class="card">
     <div class="lab">우리 반</div>
     <div class="grid g11" id="clsGrid"></div>
@@ -153,7 +169,7 @@ button{font-family:inherit;cursor:pointer;border:none;color:inherit}
     </div>
   </div>
   <div class="myline" id="modeTag" style="color:#ffb703;font-size:15px;margin-top:6px"></div>
-  <button class="ghost" id="boardBtn">👩‍🏫 선생님 화면 (시작·랭킹)</button>
+  <div class="row"><button class="ghost" id="unitBtn">← 중단원 바꾸기</button><button class="ghost" id="boardBtn">👩‍🏫 선생님 화면 (시작·랭킹)</button></div>
   <div class="copy">Copyright 2026 오효선</div>
 </section>
 
@@ -174,6 +190,7 @@ button{font-family:inherit;cursor:pointer;border:none;color:inherit}
       <div class="rules" id="iRules"></div>
       <div class="myline" id="iMy"></div>
       <div class="myline" id="iWait" style="color:#7fd4ff;font-size:clamp(20px,2.6vw,30px);margin-top:14px"></div>
+      <button class="big" id="iMove" style="display:none;font-size:clamp(12px,min(3.7vw,28px),28px);padding:12px 16px;white-space:nowrap"></button>
       <button class="big" id="iStart">시작! ▶</button>
     </div>
     <div class="card top5" style="max-width:440px">
@@ -404,22 +421,28 @@ function lean(p,deg,o){return `<g transform="rotate(${deg} ${p.x} ${p.y})">${per
 function lpR(p,lx,ly,deg){const [x,y]=lp(p,lx,ly),t=deg*Math.PI/180,dx=x-p.x,dy=y-p.y;return [p.x+dx*Math.cos(t)-dy*Math.sin(t),p.y+dx*Math.sin(t)+dy*Math.cos(t)]}
 function coil(x,y,len,n,w,col='#8d96a6'){let d=`M${x} ${y} v6`;const L=len-12;for(let i=0;i<n;i++){const y0=y+6+L*i/n,dy=L/n;d+=` C${x+w} ${y0} ${x+w} ${y0+dy*.6} ${x} ${y0+dy*.6} C${x-w} ${y0+dy*.6} ${x-w} ${y0+dy} ${x} ${y0+dy}`}
   d+=' v6';return `<path d="${d}" stroke="${OL}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${col}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`}
-function pup(x,y,s,o={}){const c=o.fur||'#d9a066',st=`stroke="${OL}" stroke-width="2"`;return `<g transform="translate(${x} ${y}) scale(${o.flip?-s:s} ${s})"><path d="M-30 -40 Q-52 -52 -40 -70 Q-34 -56 -24 -50Z" fill="${c}" ${st}/><rect x="-26" y="-22" width="10" height="22" rx="4" fill="${c}" ${st}/><rect x="14" y="-22" width="10" height="22" rx="4" fill="${c}" ${st}/><ellipse cx="0" cy="-30" rx="36" ry="20" fill="${c}" ${st}/><ellipse cx="-6" cy="-38" rx="12" ry="8" fill="#8a5a3a"/><path d="M22 -70 L26 -90 L36 -74Z M40 -74 L50 -90 L52 -70Z" fill="${c}" ${st}/><circle cx="36" cy="-58" r="20" fill="${c}" ${st}/><path d="M20 -44 Q32 -34 48 -40" stroke="${o.collar||'#d8574a'}" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="46" cy="-52" rx="11" ry="8" fill="#f6ead6"/><circle cx="36" cy="-62" r="3" fill="#2a1c13"/><circle cx="54" cy="-54" r="3.5" fill="#2a1c13"/></g>`}
+function pup(x,y,s,o={}){const c=o.fur||'#d9a066',st=`stroke="${OL}" stroke-width="2"`;return `<g transform="translate(${x} ${y}) scale(${o.flip?-s:s} ${s})"><path d="M-30 -40 Q-52 -52 -40 -70 Q-34 -56 -24 -50Z" fill="${c}" ${st}/><rect x="-26" y="-22" width="10" height="22" rx="4" fill="${c}" ${st}/><rect x="14" y="-22" width="10" height="22" rx="4" fill="${c}" ${st}/><ellipse cx="0" cy="-30" rx="36" ry="20" fill="${c}" ${st}/><ellipse cx="-6" cy="-38" rx="12" ry="8" fill="#8a5a3a"/><path d="M22 -70 L26 -90 L36 -74Z M40 -74 L50 -90 L52 -70Z" fill="${c}" ${st}/><circle cx="36" cy="-58" r="20" fill="${c}" ${st}/><path d="M16 -50 Q32 -34 52 -42 L50 -34 L30 -12 L14 -40Z" fill="${o.collar||'#d8574a'}" ${st} stroke-linejoin="round"/><ellipse cx="46" cy="-52" rx="11" ry="8" fill="#f6ead6"/><circle cx="36" cy="-62" r="3" fill="#2a1c13"/><circle cx="54" cy="-54" r="3.5" fill="#2a1c13"/></g>`}
 function hills(y,c1,c2,col){return `<path d="M-500 ${y+20} Q-150 ${y-50} 200 ${y} T900 ${y-10} T1600 ${y} L1600 1600 L-500 1600Z" fill="${c1}" stroke="${OL}" stroke-width="2"/><path d="M-500 ${y+70} Q100 ${y+40} 600 ${y+66} T1600 ${y+56} L1600 1600 L-500 1600Z" fill="${c2}"/>`+(col?grassTufts(5,-400,1400,x=>y+74+5*Math.sin(x/80),col):'')}
 /* 용수철저울 걸이: (x,y)=위쪽 고리, drop=추까지 줄 길이 */
 function balance(x,y,read,drop,mass,o={}){const st=`stroke="${OL}" stroke-width="2"`,by=y+78+drop;
   return `<line x1="${x}" y1="${y}" x2="${x}" y2="${by}" stroke="${OL}" stroke-width="3"/><rect x="${x-35}" y="${y+10}" width="70" height="58" rx="12" fill="#fff3d0" ${st}/><rect x="${x-29}" y="${y+22}" width="58" height="34" rx="6" fill="#26324a"/>${label(x,y+46,read,o.fs||20,'#9ff0c8')}<path d="M${x-9} ${by} q9 -16 18 0" fill="none" stroke="${OL}" stroke-width="4"/><path d="M${x-22} ${by} h44 l8 42 h-60Z" fill="${o.col||'#b98a4a'}" ${st} stroke-linejoin="round"/>${mass?label(x,by+29,mass,19,'#fffdf6'):''}`}
 function pine(x,y,s,star=''){return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-9" y="-30" width="18" height="30" fill="#6b4a32" stroke="${OL}" stroke-width="2"/>${[[70,-24,-100],[56,-76,-146],[40,-124,-190]].map(([w,b,t])=>`<path d="M${-w} ${b} Q0 ${b+14} ${w} ${b} L0 ${t}Z" fill="#3a6a5a" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/><path d="M${-w*.45} ${(b+t)/2} Q${-w*.2} ${(b+t)/2+16} 0 ${(b+t)/2+6} Q${w*.2} ${(b+t)/2+16} ${w*.45} ${(b+t)/2} L0 ${t}Z" fill="#f4f8ff"/>`).join('')}</g>`+star}
 
+/* 태극기: (x,y)=깃대 쪽 위 모서리, k=크기 (가로 72 : 세로 48 = 3 : 2 규격 비율) */
+function taegukgi(x,y,k){const A=33.69,bar=(d,cut)=>cut?`<path d="M${d} -6 V-.5 M${d} .5 V6"/>`:`<path d="M${d} -6 V6"/>`,g=(rot,s,c)=>`<g transform="rotate(${rot})" stroke="#111" stroke-width="2" fill="none">${[19,22,25].map((d,i)=>bar(s*d,c[i])).join('')}</g>`;
+  return `<g transform="translate(${x} ${y}) scale(${k})"><rect width="72" height="48" fill="#fff" stroke="${OL}" stroke-width="1.2"/><g transform="translate(36 24)"><g transform="rotate(${A})"><circle r="12" fill="#0047a0"/><path d="M-12 0 A12 12 0 0 1 12 0Z" fill="#cd2e3a"/><circle cx="-6" r="6" fill="#cd2e3a"/><circle cx="6" r="6" fill="#0047a0"/></g>${g(A,-1,[0,0,0])}${g(A,1,[1,1,1])}${g(-A,1,[1,0,1])}${g(-A,-1,[0,1,0])}</g></g>`}
 const RED='#e0483e',BLU='#2f7fd0';
+/* 중단원별 다섯 판 */
+const SETS={};
+(()=>{
 /* ---------- 다섯 장면 ---------- */
 /* L.port=true → 세로(600×1000), false → 가로(1000×600) */
-const SCENES=[
+const LIST=[
 { title:'운동회 줄다리기 — 힘의 평형', level:1,
   P(L){return L.port?{hz:440,l2:{x:76,y:820,s:.86},l1:{x:156,y:820,s:.86},r1:{x:444,y:820,s:.86,flip:true},r2:{x:524,y:820,s:.86,flip:true},ref:{x:300,y:712,s:.8},ay:676,a:[258,176,342,424],nl:[217,654],nr:[383,654],sch:[150,425,.95],sun:[480,200,46],tro:[300,935,1],dog:[470,935,1],bRef:[290,515],bL:[98,600],bR:[410,445],bun:[40,.62],ex:[[150,890,'이겨라, 이겨라!',92,858,1]]}
                      :{hz:350,l2:{x:130,y:560,s:1},l1:{x:255,y:560,s:1},r1:{x:745,y:560,s:1,flip:true},r2:{x:870,y:560,s:1,flip:true},ref:{x:500,y:436,s:.84},ay:408,a:[452,325,548,675],nl:[389,386],nr:[611,386],sch:[275,332,.75],sun:[880,150,48],tro:[500,588,.95],dog:[640,585,.9],bRef:[565,222],bL:[80,345],bR:[800,318],bun:[30,1]}},
   D:[
-    {id:'clock',at:p=>[p.sch[0],p.sch[1]-150*p.sch[2],30],t:'학교 시계가 3시에서 9시로 바뀌었어요.'},
+    {id:'clock',at:p=>[p.sch[0],p.sch[1]-150*p.sch[2],30],t:'학교 건물의 시계가 사라졌어요.'},
     {id:'bunting',at:p=>[...bunPt(p,5),28],t:'만국기 깃발 하나의 색이 바뀌었어요.'},
     {id:'trophy',at:p=>[p.tro[0],p.tro[1]-52*p.tro[2],38],t:'우승컵의 별 무늬가 하트로 바뀌었어요.'},
     {id:'ribbon',at:p=>[500*(p.a[0]>300?1:.6),ropeY(p)+18,30],t:'줄 가운데 리본 색이 바뀌었어요.'},
@@ -434,7 +457,7 @@ const SCENES=[
     s+=cloud(L.port?330:420,L.port?290:150,.75)+cloud(L.port?520:700,L.port?380:210,.6)+cloud(-90,200,.9)+cloud(1080,260,.8);
     s+=hills(p.hz,'#7fae58','#d9bd86');
     s+=tree(-70,p.hz+30,.95)+tree(1075,p.hz+30,1)+(L.port?tree(520,p.hz+16,.7):'');
-    const [hx,hy,hs]=p.sch;s+=`<g transform="translate(${hx} ${hy}) scale(${hs})"><rect x="-140" y="-112" width="280" height="122" fill="#f0dcb8" ${st}/><rect x="-42" y="-176" width="84" height="186" fill="#e8c998" ${st}/><path d="M-54 -174 L0 -212 L54 -174Z" fill="#b8584a" ${st}/><rect x="-148" y="-122" width="106" height="14" fill="#b8584a" ${st}/><rect x="42" y="-122" width="106" height="14" fill="#b8584a" ${st}/>${[-122,-82,58,98].map(x=>`<rect x="${x}" y="-92" width="26" height="30" fill="#8cc4dc" ${st}/><rect x="${x}" y="-46" width="26" height="30" fill="#8cc4dc" ${st}/>`).join('')}<rect x="-18" y="-52" width="36" height="62" fill="#8a5a3a" ${st}/><circle cx="0" cy="-150" r="21" fill="#fffdf6" ${st}/><path d="M0 -150 V-166 M0 -150 H${H('clock')?-12:12}" stroke="${OL}" stroke-width="3.6" stroke-linecap="round"/></g>`;
+    const [hx,hy,hs]=p.sch;s+=`<g transform="translate(${hx} ${hy}) scale(${hs})"><rect x="-140" y="-112" width="280" height="122" fill="#f0dcb8" ${st}/><rect x="-42" y="-176" width="84" height="186" fill="#e8c998" ${st}/><path d="M-54 -174 L0 -212 L54 -174Z" fill="#b8584a" ${st}/><rect x="-148" y="-122" width="106" height="14" fill="#b8584a" ${st}/><rect x="42" y="-122" width="106" height="14" fill="#b8584a" ${st}/>${[-122,-82,58,98].map(x=>`<rect x="${x}" y="-92" width="26" height="30" fill="#8cc4dc" ${st}/><rect x="${x}" y="-46" width="26" height="30" fill="#8cc4dc" ${st}/>`).join('')}<rect x="-18" y="-52" width="36" height="62" fill="#8a5a3a" ${st}/>${H('clock')?'':`<circle cx="0" cy="-150" r="22" fill="#fffdf6" stroke="${OL}" stroke-width="3"/><path d="M0 -150 V-166 M0 -150 H12" stroke="${OL}" stroke-width="3.6" stroke-linecap="round"/>`}</g>`;
     const cols=['#e0584a','#f2c94c','#4a9ad0','#6ab06a','#e88ab0'];const bp=i=>bunPt(p,i);let path='';for(let i=-4;i<=16;i++){const q=bp(i);path+=(i===-4?'M':'L')+q[0]+' '+(q[1]-18)}
     s+=`<path d="${path}" stroke="${OL}" stroke-width="2.4" fill="none"/>`;for(let i=-4;i<=15;i++){const q=bp(i);s+=`<path d="M${q[0]-17} ${q[1]-18} h34 l-17 38Z" fill="${i===5&&H('bunting')?'#8a62c0':cols[(i+10)%5]}" ${st} stroke-linejoin="round"/>`}
     // 심판
@@ -457,13 +480,13 @@ const SCENES=[
     return s+GRAIN;}
 },
 { title:'지구와 달에서의 무게 — 중력', level:2,
-  P(L){return L.port?{split:'h',labE:[300,48],labM:[300,552],hzE:400,hzM:800,tree:[115,430,.84],apple:[34,352],girl:{x:262,y:484,s:.92},bG:[220,170],E:[455,195,580],tE:[455,392],ast:{x:112,y:985,s:.95},bA:[215,690],rob:[290,980],bR:[290,868],M:[470,690,580],tM:[470,890],earth:[520,600,40],flag:[366,806]}
-                     :{split:'v',labE:[250,48],labM:[750,48],hzE:400,hzM:400,tree:[130,462,.88],apple:[36,392],girl:{x:262,y:584,s:.98},bG:[205,180],E:[390,275,478],tE:[390,475],ast:{x:585,y:584,s:.98},bA:[697,215],rob:[748,584],bR:[735,455],M:[892,275,978],tM:[900,475],earth:[925,125,46],flag:[745,404]}},
+  P(L){return L.port?{split:'h',labE:[300,48],labM:[300,552],hzE:400,hzM:800,tree:[115,430,.84],apple:[34,352],girl:{x:262,y:484,s:.92},bG:[220,170],E:[455,195,580],tE:[455,392],ast:{x:112,y:985,s:.95},bA:[215,690],rob:[290,980],bR:[290,868],M:[470,690,580],tM:[470,890],earth:[520,600,40],flag:[366,806,.79,78]}
+                     :{split:'v',labE:[250,48],labM:[750,48],hzE:400,hzM:400,tree:[130,462,.88],apple:[36,392],girl:{x:262,y:584,s:.98},bG:[205,180],E:[390,275,478],tE:[390,475],ast:{x:585,y:584,s:.98},bA:[697,215],rob:[748,584],bR:[735,455],M:[892,275,978],tM:[900,475],earth:[925,125,46],flag:[735,404,1.05,108]}},
   D:[
     {id:'apple',at:p=>[p.tree[0]+38*p.tree[2],p.tree[1]-150*p.tree[2],24],t:'나무에 달린 사과 하나가 사라졌어요.'},
-    {id:'ribbon',at:p=>[...lp(p.girl,-29,-159),24],t:'소녀의 머리 끈 색이 바뀌었어요.'},
+    {id:'dress',at:p=>[...lp(p.girl,0,-76),36],t:'소녀의 옷 색이 바뀌었어요.'},
     {id:'earth',at:p=>[p.earth[0],p.earth[1],50],t:'달 하늘에 떠 있던 지구가 사라졌어요.'},
-    {id:'flag',at:p=>[p.flag[0]+20,p.flag[1]-52,34],t:'달에 꽂은 깃발의 색이 바뀌었어요.'},
+    {id:'flag',at:p=>[p.flag[0]+37*p.flag[2],p.flag[1]-p.flag[3]+26*p.flag[2],40*p.flag[2]],t:'달에 꽂은 태극기가 사라졌어요.'},
     {id:'grav',at:p=>[p.apple[0],p.apple[1]+52,40],t:'떨어지는 사과의 중력 화살표가 위를 향해요! 중력은 지구 중심 방향(아래쪽)으로 작용해요.',sci:1},
     {id:'mWeight',at:p=>[p.M[0],p.M[1]+39,40],t:"달에서 잰 무게 '9.8 N'이 '58.8 N'으로 바뀌었어요. 달에서의 무게는 지구에서의 약 1/6이에요.",sci:1},
     {id:'mMass',at:p=>[p.M[0],p.M[1]+112,36],t:"달에 있는 추의 질량 '6 kg'이 '1 kg'으로 바뀌었어요. 질량은 장소가 바뀌어도 변하지 않아요.",sci:1},
@@ -477,13 +500,13 @@ const SCENES=[
     for(const [ax,ay,id] of [[-52,-128],[38,-150,1],[-14,-196],[58,-112],[-40,-172]]) if(!(id&&H('apple'))) A+=ap(tx+ax*ts,ty+ay*ts,11);
     const [ax,ay]=p.apple;A+=ap(ax,ay,14)+(H('grav')?fArrow(ax,ay+84,ax,ay+22,RED,10):fArrow(ax,ay+22,ax,ay+84,RED,10))+tag(ax+2,ay+110,'중력',22,'#b8332a');
     A+=stand(p.E,V?592:492)+balance(p.E[0],p.E[1],'58.8 N',10,'6 kg',{fs:18})+tag(p.tE[0],p.tE[1],'지구에서의 무게',19);
-    const rb=H('ribbon')?'#4a9ad0':'#e05a6a';A+=person({...p.girl,style:'pony',hair:'#5a3420',top:'#f4d27a',bottom:'#5a7a9a',shoe:'#a8433a',dress:true,arms:'point',view:'side',hacc:`<circle cx="-29" cy="-159" r="8" fill="${rb}" ${st}/>`});
+    const rb='#e05a6a';A+=person({...p.girl,style:'pony',hair:'#5a3420',top:H('dress')?'#a884e0':'#f4d27a',bottom:'#5a7a9a',shoe:'#a8433a',dress:true,arms:'point',view:'side',hacc:`<circle cx="-29" cy="-159" r="8" fill="${rb}" ${st}/>`});
     const hg=HEAD(p.girl);A+=bubble(...p.bG,'지구가 당기는 힘, 중력!',hg[0]+4,hg[1]-8,21)+tag(...p.labE,'지구',34,'#1f5f9f');
     let B=skyRect('s2b',V?500:1000,['#0a0d24','#161a3e','#20264e'])+stars(71,150,-300,-300,1700,1700);
     const [ex,ey,er]=p.earth;if(!H('earth')) B+=`<circle cx="${ex}" cy="${ey}" r="${er*1.35}" fill="#6ab8f0" opacity=".18"/><circle cx="${ex}" cy="${ey}" r="${er}" fill="url(#gEarth)"/><path d="M${ex-26} ${ey-16} q18 -20 36 -4 q6 16 -14 22 q-20 4 -22 -18z M${ex+4} ${ey+12} q18 -8 24 10 q-10 14 -24 -10z" fill="#7fb85a"/><path d="M${ex-34} ${ey+4} q20 8 36 0" stroke="#fff" stroke-width="5" opacity=".7" fill="none" stroke-linecap="round"/><circle cx="${ex}" cy="${ey}" r="${er}" fill="url(#gShade)"/>`;
     const hm=p.hzM;B+=`<path d="M-500 ${hm+20} Q200 ${hm-26} 560 ${hm+8} T1100 ${hm-6} T1700 ${hm} L1700 1700 L-500 1700Z" fill="#a7a6b4" stroke="${OL}" stroke-width="2"/><path d="M-500 ${hm+76} Q300 ${hm+50} 700 ${hm+74} T1700 ${hm+66} L1700 1700 L-500 1700Z" fill="#8f8ea0"/>`;
     for(const [x,y,r] of (L.port?[[60,830,22],[230,838,14],[420,960,26],[330,930,16]]:[[540,432,18],[660,440,22],[840,560,28],[690,560,16],[1050,520,30],[1090,430,18]])) B+=`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.36}" fill="#77768a"/><path d="M${x-r} ${y} a${r} ${r*.36} 0 0 0 ${r*2} 0" stroke="#c4c3d0" stroke-width="2" fill="none"/>`;
-    const [fx,fy]=p.flag;B+=`<line x1="${fx}" y1="${fy+4}" x2="${fx}" y2="${fy-72}" stroke="#d8d8e0" stroke-width="4"/><path d="M${fx+2} ${fy-72} h42 v30 h-42Z" fill="${H('flag')?'#6ab06a':'#f28a3a'}" ${st}/><circle cx="${fx+23}" cy="${fy-57}" r="7" fill="#fffdf6"/>`;
+    const [fx,fy,fk,fp]=p.flag;if(!H('flag'))B+=`<line x1="${fx}" y1="${fy+22}" x2="${fx}" y2="${fy-fp}" stroke="${OL}" stroke-width="6" stroke-linecap="round"/><line x1="${fx}" y1="${fy+22}" x2="${fx}" y2="${fy-fp}" stroke="#d8d8e0" stroke-width="3.4" stroke-linecap="round"/>`+taegukgi(fx+2,fy-fp+2,fk);
     B+=stand(p.M,V?592:992)+balance(p.M[0],p.M[1],H('mWeight')?'58.8 N':'9.8 N',10,H('mMass')?'1 kg':'6 kg',{fs:H('mWeight')?18:20})+tag(p.tM[0],p.tM[1],'달에서의 무게',19,'#fff1c4','#1a1e40');
     B+=person({...p.ast,style:'short',hair:'#2b2018',top:'#f0f0f4',bottom:'#dcdce6',shoe:'#8a90a8',arms:'wave',view:'tq',back:`<rect x="-34" y="-112" width="68" height="60" rx="12" fill="#c8ccdc" ${st}/>`,acc:`<rect x="-12" y="-94" width="24" height="16" rx="4" fill="#5a7ab0" ${st}/><circle cx="-5" cy="-86" r="3" fill="#ef6a5a"/><circle cx="5" cy="-86" r="3" fill="#7fe0a0"/>`,hacc:`<circle cx="2" cy="-141" r="44" fill="#bfe4ff" fill-opacity=".2" stroke="#e8ecf6" stroke-width="6"/><path d="M-24 -166 Q-10 -180 8 -179" stroke="#fff" stroke-width="5" opacity=".7" fill="none" stroke-linecap="round"/>`});
     const [rx,ry]=p.rob;B+=`<g transform="translate(${rx} ${ry})"><circle cx="-20" cy="-8" r="10" fill="#4a4a5a" ${st}/><circle cx="20" cy="-8" r="10" fill="#4a4a5a" ${st}/><rect x="-30" y="-46" width="60" height="34" rx="9" fill="#7ac0b0" ${st}/><rect x="-22" y="-82" width="44" height="34" rx="9" fill="#e6e8f0" ${st}/><circle cx="-9" cy="-65" r="5" fill="#26324a"/><circle cx="9" cy="-65" r="5" fill="#26324a"/><path d="M0 -82 v-9" stroke="${OL}" stroke-width="3"/><circle cx="0" cy="-93" r="4" fill="#ef6a5a"/></g>`;
@@ -499,7 +522,7 @@ const SCENES=[
     {id:'bird',at:p=>[p.birds[0]+62,p.birds[1]+22,24],t:'날아가던 새 한 마리가 사라졌어요.'},
     {id:'cap',at:p=>[...lp(p.boy,2,-172),28],t:'소년의 모자 색이 바뀌었어요.'},
     {id:'duck',at:p=>[p.duck[0],p.duck[1]-62*p.duck[2],36],t:'용수철 오리의 날개가 사라졌어요.'},
-    {id:'collar',at:p=>[p.dog[0]+34*p.dog[2],p.dog[1]-40*p.dog[2],22],t:'강아지 목걸이 색이 바뀌었어요.'},
+    {id:'collar',at:p=>[p.dog[0]+32*p.dog[2],p.dog[1]-34*p.dog[2],26],t:'강아지 스카프 색이 바뀌었어요.'},
     {id:'ball',at:p=>[p.ball[0],p.ball[1]-20,26],t:'공의 줄무늬가 사라졌어요.'},
     {id:'cm',at:p=>[p.sx[2],p.fr[2]+258,34],t:"추 3개일 때 늘어난 길이 '9 cm'가 '5 cm'로 바뀌었어요. 추 1개마다 3 cm씩 늘어나니 3개면 9 cm예요. 용수철이 늘어난 길이는 힘의 크기에 비례해요.",sci:1},
     {id:'arrow',at:p=>[p.tr[0]+58,p.tr[1]-70,40],t:'탄성력 화살표가 아래를 향해요! 눌린 트램펄린은 원래 모양으로 돌아가려고 위쪽으로 밀어요.',sci:1},
@@ -508,7 +531,7 @@ const SCENES=[
   ],
   draw(d,L){const H=k=>d.has(k),p=this.P(L),st=`stroke="${OL}" stroke-width="2"`;let s=GDEFS+skyRect('s3',p.hz+40,['#4a5a9a','#d98a8a','#ffd49a']);
     s+=`<circle cx="${p.sun[0]}" cy="${p.sun[1]}" r="${p.sun[2]*2.2}" fill="url(#gHalo)"/><circle cx="${p.sun[0]}" cy="${p.sun[1]}" r="${p.sun[2]}" fill="url(#gSun)"/>`+cloud(L.port?500:880,L.port?90:70,.7,'#ffe6d0','#d9a0a8')+cloud(L.port?100:450,L.port?300:180,.55,'#ffe6d0','#d9a0a8')+cloud(-100,150,.9,'#ffe6d0','#d9a0a8')+cloud(1110,230,.8,'#ffe6d0','#d9a0a8');
-    [[0,0],[62,22],[110,-6]].forEach(([dx,dy],i)=>{if(i===1&&H('bird'))return;const x=p.birds[0]+dx,y=p.birds[1]+dy;s+=`<path d="M${x-16} ${y-6} Q${x-6} ${y-12} ${x} ${y} Q${x+6} ${y-12} ${x+16} ${y-6}" stroke="#2f2438" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`});
+    [[0,0],[62,22],[110,-6]].forEach(([dx,dy],i)=>{if(i===1&&H('bird'))return;const x=p.birds[0]+dx,y=p.birds[1]+dy;s+=`<path d="M${x-23} ${y-9} Q${x-8} ${y-18} ${x} ${y} Q${x+8} ${y-18} ${x+23} ${y-9}" stroke="#2f2438" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`});
     s+=hills(p.hz,'#7a9a5a','#c9a878')+tree(-90,p.hz+40,1)+tree(1100,p.hz+40,1);if(!L.port)s+=tree(930,p.hz+8,.6);
     // 용수철 실험대
     const [f1,f2,fy]=p.fr;const wood=(D,w)=>`<path d="${D}" stroke="${OL}" stroke-width="${w+4}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${D}" stroke="#a8825a" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -522,7 +545,7 @@ const SCENES=[
     s+=person({x:tx-6,y:ty+12,s:.94,style:'braid',hair:'#3a2418',top:'#f28a9a',bottom:'#5a4a7a',shoe:'#fffdf6',arms:'up',dress:true,view:'front',hacc:`<circle cx="-24" cy="-170" r="7" fill="#f2c94c" ${st}/>`});
     const ax=tx+58;s+=H('arrow')?fArrow(ax,ty-112,ax,ty-26,BLU,12):fArrow(ax,ty-26,ax,ty-112,BLU,12);s+=tag(ax+10,ty-122,'탄성력',23,'#1f5f9f');
     // 오리 목마
-    const [ux,uy,us]=p.duck;s+=`<g transform="translate(${ux} ${uy}) scale(${us})"><ellipse cx="0" cy="-2" rx="30" ry="7" fill="#6a7088" ${st}/>${coil(0,-40,38,4,20,'#e0584a')}<path d="M-44 -78 Q-34 -40 6 -40 Q42 -42 40 -72 Q30 -62 6 -70 Q-26 -80 -44 -78Z" fill="#f2c94c" ${st}/><circle cx="26" cy="-92" r="21" fill="#f2c94c" ${st}/><path d="M44 -94 L62 -88 L44 -82Z" fill="#f28a3a" ${st}/><circle cx="31" cy="-97" r="3.6" fill="#2a1c13"/>${H('duck')?'':`<path d="M-22 -66 Q-6 -46 14 -58 Q6 -70 -22 -66Z" fill="#e8a63a" ${st}/>`}</g>`;
+    const [ux,uy,us]=p.duck;s+=`<g transform="translate(${ux} ${uy}) scale(${us})"><ellipse cx="0" cy="-2" rx="30" ry="7" fill="#6a7088" ${st}/>${coil(0,-40,38,4,20,'#e0584a')}<path d="M-44 -78 Q-34 -40 6 -40 Q42 -42 40 -72 Q30 -62 6 -70 Q-26 -80 -44 -78Z" fill="#f2c94c" ${st}/><circle cx="26" cy="-92" r="21" fill="#f2c94c" ${st}/><path d="M44 -94 L62 -88 L44 -82Z" fill="#f28a3a" ${st}/><circle cx="31" cy="-97" r="3.6" fill="#2a1c13"/>${H('duck')?'':`<path d="M-22 -66 Q-8 -40 18 -56 Q8 -74 -22 -66Z" fill="#e0584a" ${st}/>`}</g>`;
     const [bx,by]=p.ball;s+=`<circle cx="${bx}" cy="${by-20}" r="20" fill="#fffdf6" ${st}/>${H('ball')?'':`<path d="M${bx-16} ${by-32} Q${bx} ${by-22} ${bx+16} ${by-32} M${bx-19} ${by-15} Q${bx} ${by-4} ${bx+19} ${by-15}" stroke="#e0483e" stroke-width="5" fill="none"/>`}`;
     s+=pup(...p.dog,{collar:H('collar')?'#4a9ad0':'#d8574a',fur:'#efe0c4'});
     s+=person({...p.boy,style:'short',hair:'#2b2018',top:'#6ab0a0',bottom:'#4a4a6a',shoe:'#a8433a',arms:'point',view:'tq',hacc:`<path d="M-31 -158 Q0 -200 31 -158Z" fill="${H('cap')?'#8a62c0':'#e8a63a'}" ${st}/><path d="M12 -162 Q42 -168 52 -155 Q30 -153 10 -156Z" fill="#6a4a30" ${st}/>`});
@@ -534,7 +557,7 @@ const SCENES=[
   P(L){return L.port?{hz:410,bd:[300,60],pines:[[62,425,.95],[545,425,.9]],box:[118,672],boy:{x:262,y:676,s:.95},gp:{x:462,y:682,s:1},sand:[495,690],pond:[300,945,225,42],girl:{x:270,y:945,s:.98},sm:[525,885,.9],moon:[500,90,34],bB:[116,452],bGp:[405,440],bG:[300,732]}
                      :{hz:380,bd:[500,40],pines:[[70,392,.95],[715,388,.75]],box:[122,574],boy:{x:272,y:580,s:.97},gp:{x:480,y:584,s:1},sand:[520,588],pond:[795,560,170,34],girl:{x:760,y:562,s:.98},sm:[935,500,.95],moon:[890,80,38],bB:[180,345],bGp:[455,340],bG:[800,310]}},
   D:[
-    {id:'nose',at:p=>[p.sm[0]-12*p.sm[2],p.sm[1]-98*p.sm[2],22],t:'눈사람의 당근 코가 사라졌어요.'},
+    {id:'nose',at:p=>[p.sm[0]-20*p.sm[2],p.sm[1]-95*p.sm[2],26],t:'눈사람의 당근 코가 사라졌어요.'},
     {id:'scarf',at:p=>[p.sm[0]+4,p.sm[1]-72*p.sm[2],24],t:'눈사람의 목도리 색이 바뀌었어요.'},
     {id:'hat',at:p=>[...lp(p.boy,0,-190),24],t:'소년 털모자의 방울 색이 바뀌었어요.'},
     {id:'tape',at:p=>[p.box[0],p.box[1]-34,26],t:'상자의 빨간 리본 끈이 초록색으로 바뀌었어요.'},
@@ -558,10 +581,10 @@ const SCENES=[
     // 연못
     const [ox,oy,orx,ory]=p.pond;s+=`<ellipse cx="${ox}" cy="${oy}" rx="${orx}" ry="${ory}" fill="#9fd4ec" ${st}/><ellipse cx="${ox-20}" cy="${oy-6}" rx="${orx*.75}" ry="${ory*.6}" fill="#c4e8f6"/><path d="M${ox-orx*.6} ${oy+ory*.3} q40 -10 80 2 M${ox+orx*.2} ${oy-ory*.4} q40 8 70 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`;
     // 눈사람
-    const [mx,my,ms]=p.sm;s+=`<g transform="translate(${mx} ${my}) scale(${ms})"><path d="M-30 -62 L-58 -84 M30 -62 L56 -88" stroke="#6b4a32" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="-34" r="38" fill="#fff" ${st}/><circle cx="0" cy="-96" r="28" fill="#fff" ${st}/><path d="M-24 -78 Q0 -62 24 -78 L24 -68 Q0 -52 -24 -68Z M10 -66 l12 0 l2 32 l-14 0Z" fill="${H('scarf')?'#6ab06a':'#e0483e'}" ${st}/><circle cx="-14" cy="-104" r="3.6" fill="#2a1c13"/><circle cx="6" cy="-104" r="3.6" fill="#2a1c13"/>${H('nose')?'':`<path d="M-4 -99 L-30 -92 L-4 -92Z" fill="#f28a3a" ${st}/>`}<circle cx="0" cy="-42" r="3.4" fill="#2a1c13"/><circle cx="0" cy="-26" r="3.4" fill="#2a1c13"/><rect x="-26" y="-126" width="52" height="7" rx="3" fill="#3a3a4a"/><rect x="-17" y="-150" width="34" height="26" fill="#3a3a4a"/></g>`;
+    const [mx,my,ms]=p.sm;s+=`<g transform="translate(${mx} ${my}) scale(${ms})"><path d="M-30 -62 L-58 -84 M30 -62 L56 -88" stroke="#6b4a32" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="-34" r="38" fill="#fff" ${st}/><circle cx="0" cy="-96" r="28" fill="#fff" ${st}/><path d="M-24 -78 Q0 -62 24 -78 L24 -68 Q0 -52 -24 -68Z M10 -66 l12 0 l2 32 l-14 0Z" fill="${H('scarf')?'#6ab06a':'#e0483e'}" ${st}/><circle cx="-14" cy="-104" r="3.6" fill="#2a1c13"/><circle cx="6" cy="-104" r="3.6" fill="#2a1c13"/>${H('nose')?'':`<path d="M-3 -102 L-46 -92 L-3 -88Z" fill="#f28a3a" ${st}/>`}<circle cx="0" cy="-42" r="3.4" fill="#2a1c13"/><circle cx="0" cy="-26" r="3.4" fill="#2a1c13"/><rect x="-26" y="-126" width="52" height="7" rx="3" fill="#3a3a4a"/><rect x="-17" y="-150" width="34" height="26" fill="#3a3a4a"/></g>`;
     // 상자 끄는 소년
     const [kx,ky]=p.box,hand=lp(p.boy,-26,-64);s+=`<path d="M${kx-60} ${ky+3} H${p.boy.x+60}" stroke="#cfd9ee" stroke-width="7" stroke-linecap="round"/><path d="M${kx+38} ${ky-26} Q${(kx+hand[0])/2+10} ${ky-36} ${hand[0]} ${hand[1]}" stroke="${OL}" stroke-width="4" fill="none"/><rect x="${kx-39}" y="${ky-68}" width="78" height="68" rx="4" fill="#d8a868" ${st}/><path d="M${kx} ${ky-68} V${ky} M${kx-39} ${ky-34} H${kx+39}" stroke="${H('tape')?'#4a9a5a':'#e0483e'}" stroke-width="9"/><rect x="${kx-39}" y="${ky-68}" width="78" height="68" rx="4" fill="none" ${st}/>`;
-    s+=person({...p.boy,style:'short',hair:'#1e1612',top:'#4a8ac0',bottom:'#4a4a5a',shoe:'#8a5a3a',arms:'down',view:'side',hacc:`<path d="M-34 -152 Q-34 -190 0 -190 Q32 -188 31 -154Z" fill="#e8a63a" ${st}/><rect x="-37" y="-162" width="70" height="13" rx="6" fill="#fff6e2" ${st}/><circle cx="0" cy="-193" r="10" fill="${H('hat')?'#8a62c0':'#e0483e'}" ${st}/>`});
+    s+=person({...p.boy,style:'short',hair:'#1e1612',top:'#4a8ac0',bottom:'#4a4a5a',shoe:'#8a5a3a',arms:'down',view:'side',hacc:`<path d="M-34 -152 Q-34 -190 0 -190 Q32 -188 31 -154Z" fill="#e8a63a" ${st}/><rect x="-37" y="-162" width="70" height="13" rx="6" fill="#fff6e2" ${st}/><circle cx="0" cy="-196" r="15" fill="${H('hat')?'#3f8fe0':'#e0483e'}" ${st}/>`});
     const a1=kx-46,a2=kx-110;s+=H('arrow')?fArrow(a2,ky-14,a1,ky-14,RED,11):fArrow(a1,ky-14,a2,ky-14,RED,11);s+=tag(kx-82,ky-34,'마찰력',22,'#b8332a');
     // 모래 뿌리는 할아버지
     const r=mulberry(9);for(let i=0;i<70;i++){const q=r()*6.283,m=Math.sqrt(r());s+=`<circle cx="${(p.sand[0]+m*78*Math.cos(q)).toFixed(1)}" cy="${(p.sand[1]+2+m*11*Math.sin(q)).toFixed(1)}" r="${(1.6+r()*1.8).toFixed(1)}" fill="${r()>.5?'#b98a4a':'#94683a'}"/>`}
@@ -579,11 +602,11 @@ const SCENES=[
   P(L){return L.port?{w:330,boat:[165,330],cap:{x:140,y:352,s:.86},bC:[165,150],gull:[60,235],fr:[380,495,100,590],tb:[478,474],dv:{x:285,y:968,s:.95},bD:[330,705],tur:[135,640],bT:[140,560],fish:[[480,590],[70,770],[520,800]],star:[95,960],chest:[470,958],coral:[562,985],floor:930,ex:0}
                      :{w:230,boat:[190,230],cap:{x:165,y:252,s:.86},bC:[190,42],gull:[430,80],fr:[740,880,40,975],tb:[862,378],dv:{x:480,y:578,s:.95},bD:[520,325],tur:[130,520],bT:[140,432],fish:[[640,440],[300,560],[930,455]],star:[380,580],chest:[720,582],coral:[880,592],floor:540}},
   D:[
-    {id:'port',at:p=>[p.boat[0]+44,p.boat[1]+17,20],t:'배의 동그란 창문 하나가 사라졌어요.'},
+    {id:'port',at:p=>[p.boat[0]+70,p.boat[1]-98,28],t:'배에 달린 빨간 깃발이 사라졌어요.'},
     {id:'shell',at:p=>[p.tur[0]-4,p.tur[1]-18,22],t:'거북 등딱지 가운데 무늬의 색이 바뀌었어요.'},
     {id:'fin',at:p=>[p.fish[0][0],p.fish[0][1],28],t:'주황 물고기의 흰 줄무늬가 사라졌어요.'},
     {id:'star',at:p=>[p.star[0],p.star[1]-8,24],t:'바닥의 불가사리가 사라졌어요.'},
-    {id:'gem',at:p=>[p.chest[0]+14,p.chest[1]-50,18],t:'보물 상자 위 초록 보석이 파란색으로 바뀌었어요.'},
+    {id:'gem',at:p=>[p.chest[0]+18,p.chest[1]-56,26],t:'보물 상자의 커다란 초록 보석이 사라졌어요.'},
     {id:'arrow',at:p=>[p.boat[0]-30,p.boat[1]+98,38],t:'부력 화살표가 아래를 향해요! 부력은 액체나 기체가 물체를 위쪽으로 밀어 올리는 힘이에요.',sci:1},
     {id:'calc',at:p=>[p.tb[0],p.tb[1]-9,44],t:"'부력 3 N'이 '부력 7 N'으로 바뀌었어요. 부력 = 공기 중 무게(10 N) − 물속에서 잰 무게(7 N) = 3 N이에요.",sci:1},
     {id:'bubV',at:p=>[...p.bD,28,122],t:"말풍선의 '커'가 '작아'로 바뀌었어요. 물에 잠긴 부피가 클수록 부력이 커요.",sci:1},
@@ -593,10 +616,10 @@ const SCENES=[
     s+=cloud(L.port?90:320,L.port?70:140,.65)+cloud(L.port?320:600,L.port?250:170,.55)+cloud(-90,110,.8)+cloud(1100,130,.8);
     const [gx,gy]=p.gull;s+=`<path d="M${gx-26} ${gy-8} Q${gx-12} ${gy-20} ${gx} ${gy} Q${gx+12} ${gy-20} ${gx+26} ${gy-8} Q${gx+12} ${gy-8} ${gx} ${gy+9} Q${gx-12} ${gy-8} ${gx-26} ${gy-8}Z" fill="#fffdf6" ${st}/>`;
     // 배 (선장은 배 뒤에)
-    const [bx,by]=p.boat;s+=`<path d="M${bx+48} ${by-6} V${by-118}" stroke="${OL}" stroke-width="7"/><path d="M${bx+48} ${by-6} V${by-118}" stroke="#a8764a" stroke-width="4"/><path d="M${bx+51} ${by-116} L${bx+96} ${by-98} L${bx+51} ${by-80}Z" fill="#e0483e" ${st}/>`;
+    const [bx,by]=p.boat;s+=`<path d="M${bx+48} ${by-6} V${by-118}" stroke="${OL}" stroke-width="7"/><path d="M${bx+48} ${by-6} V${by-118}" stroke="#a8764a" stroke-width="4"/>`+(H('port')?'':`<path d="M${bx+51} ${by-116} L${bx+96} ${by-98} L${bx+51} ${by-80}Z" fill="#e0483e" ${st}/>`);
     s+=person({...p.cap,style:'pony',hair:'#6a4428',top:'#fffdf6',bottom:'#3a4a6a',arms:'wave',view:'tq',hacc:`<path d="M-30 -164 Q-34 -192 4 -192 Q38 -192 36 -164Z" fill="#fffdf6" ${st}/><rect x="-30" y="-167" width="66" height="9" rx="3" fill="#26324a" ${st}/>`});
     s+=`<path d="M${bx-108} ${by-22} H${bx+108} Q${bx+96} ${by+42} ${bx+56} ${by+44} H${bx-62} Q${bx-98} ${by+42} ${bx-108} ${by-22}Z" fill="#c8583f" ${st}/><path d="M${bx-108} ${by-22} H${bx+108} L${bx+105} ${by-8} H${bx-105}Z" fill="#fff1d4" ${st}/>`;
-    [-52,-4,44].forEach((x,i)=>{if(i===2&&H('port'))return;s+=`<circle cx="${bx+x}" cy="${by+17}" r="12" fill="#fff1d4" ${st}/><circle cx="${bx+x}" cy="${by+17}" r="7.5" fill="#7fc4e0" ${st}/>`});
+    [-52,-4,44].forEach((x,i)=>{s+=`<circle cx="${bx+x}" cy="${by+17}" r="12" fill="#fff1d4" ${st}/><circle cx="${bx+x}" cy="${by+17}" r="7.5" fill="#7fc4e0" ${st}/>`});
     // 바다
     s+=`<defs><linearGradient id="g5" gradientUnits="userSpaceOnUse" x1="0" y1="${w}" x2="0" y2="${p.floor+80}"><stop offset="0" stop-color="#3f9fc8" stop-opacity=".62"/><stop offset=".3" stop-color="#2468a0" stop-opacity=".97"/><stop offset="1" stop-color="#123a66"/></linearGradient></defs>`;
     let wv=`M-500 ${w}`;for(let x=-500;x<1600;x+=60)wv+=` q15 -9 30 0 t30 0`;
@@ -620,7 +643,7 @@ const SCENES=[
     const [tx,ty]=p.tur;s+=`<g transform="translate(${tx} ${ty})"><path d="M-30 2 L-52 18 L-22 14Z M22 6 L38 26 L10 14Z" fill="#8abf6a" ${st}/><circle cx="50" cy="-10" r="14" fill="#8abf6a" ${st}/><circle cx="55" cy="-13" r="3" fill="#111"/><path d="M-42 6 Q-38 -42 0 -42 Q38 -42 40 6 Q0 18 -42 6Z" fill="#5a8a4a" ${st}/><path d="M-4 -30 l15 8 v14 l-15 8 l-15 -8 v-14Z" fill="${H('shell')?'#e8a63a':'#b8d88a'}" ${st}/><path d="M-19 -20 L-34 -26 M11 -20 L28 -28 M-19 -8 L-38 -4 M11 -8 L36 -6" stroke="${OL}" stroke-width="2"/></g>`;
     // 불가사리·보물 상자
     if(!H('star')){let q=[];for(let i=0;i<10;i++){const a=-1.4+i*Math.PI/5,r=i%2?9:22;q.push((p.star[0]+r*Math.cos(a)).toFixed(1)+','+(p.star[1]-8+r*.8*Math.sin(a)).toFixed(1))}s+=`<polygon points="${q.join(' ')}" fill="#ef6a5a" ${st} stroke-linejoin="round"/>`}
-    const [hx,hy]=p.chest;s+=`<g transform="translate(${hx} ${hy})"><path d="M-46 -40 Q-42 -84 0 -84 Q42 -84 46 -40Z" fill="#7a4a2a" ${st}/><ellipse cx="0" cy="-42" rx="42" ry="12" fill="#f2c94c" ${st}/><circle cx="-18" cy="-48" r="7" fill="#ffe48a" ${st}/><circle cx="-2" cy="-50" r="7" fill="#ffe48a" ${st}/><path d="M14 -60 l10 9 l-10 11 l-10 -11Z" fill="${H('gem')?'#3f8fe0':'#3fae6a'}" ${st}/><rect x="-46" y="-40" width="92" height="40" rx="4" fill="#a8683a" ${st}/><rect x="-8" y="-34" width="16" height="18" rx="3" fill="#f2c94c" ${st}/></g>`;
+    const [hx,hy]=p.chest;s+=`<g transform="translate(${hx} ${hy})"><path d="M-46 -40 Q-42 -84 0 -84 Q42 -84 46 -40Z" fill="#7a4a2a" ${st}/><ellipse cx="0" cy="-42" rx="42" ry="12" fill="#f2c94c" ${st}/><circle cx="-18" cy="-48" r="7" fill="#ffe48a" ${st}/><circle cx="-2" cy="-50" r="7" fill="#ffe48a" ${st}/>${H('gem')?'':`<path d="M8 -74 h20 l10 12 l-20 24 l-20 -24Z" fill="#2fbf6a" ${st} stroke-linejoin="round"/><path d="M-2 -62 h40 M8 -74 l10 12 l10 -12" stroke="${OL}" stroke-width="1.4" fill="none"/>`}<rect x="-46" y="-40" width="92" height="40" rx="4" fill="#a8683a" ${st}/><rect x="-8" y="-34" width="16" height="18" rx="3" fill="#f2c94c" ${st}/></g>`;
     // 잠수부
     s+=person({...p.dv,style:'short',hair:'#1e1612',top:'#26324a',bottom:'#26324a',shoe:'#f2c94c',arms:'point',view:'side',back:`<rect x="-34" y="-112" width="18" height="56" rx="8" fill="#e8a63a" ${st}/>`,acc:`<path d="M-18 -88 H18" stroke="#ef6a5a" stroke-width="5"/>`,hacc:`<path d="M-30 -141 H10" stroke="#26324a" stroke-width="5"/><rect x="6" y="-150" width="25" height="25" rx="7" fill="#a8e4f6" fill-opacity=".55" stroke="#ef6a5a" stroke-width="4"/><path d="M26 -119 Q42 -118 40 -140 V-178" stroke="${OL}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M26 -119 Q42 -118 40 -140 V-178" stroke="#f2c94c" stroke-width="4.5" fill="none" stroke-linecap="round"/>`});
     const bb=lp(p.dv,62,-176);[[0,0,6],[12,-20,8],[0,-42,5]].forEach(([a,b,r])=>s+=`<circle cx="${bb[0]+a}" cy="${bb[1]+b}" r="${r}" fill="#eafaff" fill-opacity=".4" stroke="#eafaff" stroke-width="2"/>`);
@@ -631,6 +654,233 @@ const SCENES=[
 ];
 function ropeY(p){return p.l1.y-122*p.l1.s}
 function bunPt(p,i){const k=p.bun[1],x=30+i*98*k,y=p.bun[0]+18+Math.sin((((i%5)+5)%5)/5*Math.PI)*26;return [x,y]}
+
+SETS.u5a=LIST;
+})();
+(()=>{
+const GRN='#1f9a6a';
+/* 꼬리가 옆으로 나오는 말풍선 */
+function sideBubble(x,y,text,tx,ty,size){const w=text.length*size*.9+46,h=size*2.2,L=x-w/2,e=tx<x?L+8:L+w-8,k=tx<x?1:-1;return `<g><rect x="${L}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="#fffdf6" stroke="${OL}" stroke-width="2.5"/><path d="M${e} ${y-11} L${tx} ${ty} L${e} ${y+11}" fill="#fffdf6" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/><path d="M${e+k*2} ${y-10} V${y+10}" stroke="#fffdf6" stroke-width="6"/>${label(x,y+size*.36,text,size,'#3b2a20')}</g>`}
+function sBall(x,y,r,op=1){return `<g opacity="${op}"><circle cx="${x}" cy="${y}" r="${r}" fill="#fffdf6" stroke="${OL}" stroke-width="2"/><polygon points="${[0,1,2,3,4].map(i=>{const a=-1.57+i*1.2566;return (x+r*.42*Math.cos(a)).toFixed(1)+','+(y+r*.42*Math.sin(a)).toFixed(1)}).join(' ')}" fill="#2a2a34"/>${[0,1,2,3,4].map(i=>{const a=-1.57+i*1.2566;return `<path d="M${(x+r*.42*Math.cos(a)).toFixed(1)} ${(y+r*.42*Math.sin(a)).toFixed(1)} L${(x+r*.8*Math.cos(a)).toFixed(1)} ${(y+r*.8*Math.sin(a)).toFixed(1)}" stroke="#2a2a34" stroke-width="2.4"/>`}).join('')}</g>`}
+function pBall(x,y,r,op=1,c='#f2923a'){return `<g opacity="${op}"><circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${OL}" stroke-width="1.8"/><circle cx="${x-r*.3}" cy="${y-r*.35}" r="${r*.25}" fill="#fff" opacity=".7"/></g>`}
+const STK=()=>`stroke="${OL}" stroke-width="2" stroke-linejoin="round"`;
+/* 공중에 떠 있는 사람: (x,y)=몸 가운데, deg=회전 */
+function flying(x,y,s,deg,o){return `<g transform="translate(${x} ${y}) rotate(${deg})">${person({x:0,y:85*s,s,...o})}</g>`}
+function signBox(x,y,w,name,cls,col){return `<rect x="${x-w/2}" y="${y}" width="${w}" height="62" rx="12" fill="#fff6e2" ${STK()}/><path d="M${x-w/2+1} ${y+28} V${y+12} Q${x-w/2+1} ${y+1} ${x-w/2+12} ${y+1} H${x+w/2-12} Q${x+w/2-1} ${y+1} ${x+w/2-1} ${y+12} V${y+28}Z" fill="${col}"/>${label(x,y+22,name,19,'#fffdf6')}${label(x,y+51,cls,21,'#3b2a20')}`}
+/* ---------- 다섯 장면 ---------- */
+/* L.port=true → 세로(600×1000), false → 가로(1000×600) */
+const LIST=[
+{ title:'굴러가다 멈춘 축구공 — 속력 변화', level:1,
+  P(L){return L.port?{hz:430,k:{x:72,y:810,s:.92},f:{x:528,y:810,s:.92,flip:true},b:{x:190,y:575,s:.82},by:795,bx:[165,245,308,352],m:[262,392,738],ml:[327,718],fr:[352,262,846],fl:[410,854],sun:[105,130,56],kite:[330,130],sc:[440,290],dog:[300,985,1],flag:[40,500],bK:[105,612],bF:[425,545],bB:[300,392]}
+                     :{hz:350,k:{x:150,y:535,s:1},f:{x:865,y:535,s:1,flip:true},b:{x:500,y:410,s:.74},by:517,bx:[265,385,475,535],m:[425,585,462],ml:[505,442],fr:[535,425,568],fl:[592,576],sun:[95,110,56],kite:[665,85],sc:[850,130],dog:[735,580,.95],flag:[45,440],bK:[160,315],bF:[800,308],bB:[475,238]}},
+  D:[
+    {id:'sun',at:p=>[p.sun[0],p.sun[1]-6,44],t:'해가 선글라스를 썼어요.'},
+    {id:'kite',at:p=>[p.kite[0],p.kite[1]+4,34],t:'하늘을 나는 연의 색이 바뀌었어요.'},
+    {id:'score',at:p=>[p.sc[0],p.sc[1]+4,44],t:"점수판의 점수가 '2 : 1'에서 '2 : 3'으로 바뀌었어요."},
+    {id:'collar',at:p=>[p.dog[0]-32*p.dog[2],p.dog[1]-34*p.dog[2],26],t:'강아지 스카프 색이 바뀌었어요.'},
+    {id:'flag',at:p=>[p.flag[0]+20,p.flag[1]-64,30],t:'코너 깃발의 색이 바뀌었어요.'},
+    {id:'fric',at:p=>[(p.fr[0]+p.fr[1])/2,p.fr[2],36],t:'마찰력 화살표가 반대예요! 마찰력은 공의 운동 방향과 반대 방향으로 작용해서 공이 느려지다 멈춰요.',sci:1},
+    {id:'slow',at:p=>[...p.bF,28,118],t:"말풍선의 '느려져'가 '빨라져'로 바뀌었어요. 운동 방향과 반대 방향으로 힘을 받으면 속력이 점점 느려져요.",sci:1},
+    {id:'net',at:p=>[...p.bB,28,150],t:"말풍선의 '변해'가 '그대로'로 바뀌었어요. 알짜힘이 0이 아니면 물체의 운동 상태가 변해요.",sci:1},
+    {id:'fname',at:p=>[...p.fl,28,14],t:"'마찰력'이 '탄성력'으로 바뀌었어요. 운동장을 굴러가는 공을 멈추게 하는 힘은 마찰력이에요.",sci:1}
+  ],
+  draw(d,L){const H=k=>d.has(k),p=this.P(L),st=STK();let s=GDEFS+skyRect('m1',p.hz+60,['#4a9fd6','#a4dbee','#f8efcf']);
+    const [sx,sy,sr]=p.sun;s+=`<circle cx="${sx}" cy="${sy}" r="${sr*1.9}" fill="url(#gHalo)"/><circle cx="${sx}" cy="${sy}" r="${sr}" fill="url(#gSun)" stroke="${OL}" stroke-width="1.6"/>`+(H('sun')?`<path d="M${sx-34} ${sy-18} h29 v10 q0 12 -13 12 h-4 q-12 0 -12 -12z M${sx+5} ${sy-18} h29 v10 q0 12 -12 12 h-4 q-13 0 -13 -12z M${sx-8} ${sy-16} h16 v4 h-16z" fill="#1d1a24"/>`:`<ellipse cx="${sx-18}" cy="${sy-8}" rx="5" ry="7" fill="#5a3a20"/><ellipse cx="${sx+18}" cy="${sy-8}" rx="5" ry="7" fill="#5a3a20"/>`)+`<path d="M${sx-13} ${sy+16} Q${sx} ${sy+28} ${sx+13} ${sy+16}" stroke="#5a3a20" stroke-width="3.4" fill="none" stroke-linecap="round"/><ellipse cx="${sx-32}" cy="${sy+12}" rx="9" ry="5" fill="#f08a7a" opacity=".5"/><ellipse cx="${sx+32}" cy="${sy+12}" rx="9" ry="5" fill="#f08a7a" opacity=".5"/>`;
+    s+=cloud(L.port?500:330,L.port?110:130,.7)+cloud(L.port?130:700,L.port?300:215,.55)+cloud(-100,240,.8)+cloud(1090,150,.9);
+    const [kx,ky]=p.kite;s+=`<path d="M${kx} ${ky+34} q-22 26 4 44 t-8 40" stroke="${OL}" stroke-width="2" fill="none"/><path d="M${kx} ${ky-38} L${kx+27} ${ky} L${kx} ${ky+36} L${kx-27} ${ky}Z" fill="${H('kite')?'#6ab06a':'#e8553c'}" ${st}/><path d="M${kx} ${ky-38} V${ky+36} M${kx-27} ${ky} H${kx+27}" stroke="${OL}" stroke-width="1.6"/>`;
+    s+=hills(p.hz,'#86b85e','#6fa34c','#4d8c41')+tree(-85,p.hz+40,1)+tree(1085,p.hz+40,1)+(L.port?tree(545,p.hz+30,.8):tree(720,p.hz+10,.6)+tree(265,p.hz+12,.55));
+    const [cx,cy]=p.sc;s+=`<path d="M${cx-46} ${cy+30} V${p.hz+24} M${cx+46} ${cy+30} V${p.hz+24}" stroke="${OL}" stroke-width="9"/><rect x="${cx-74}" y="${cy-42}" width="148" height="80" rx="10" fill="#26324a" ${st}/>${label(cx,cy-18,'점수',17,'#9fd3e8')}${label(cx,cy+22,H('score')?'2 : 3':'2 : 1',36,'#ffd166')}`;
+    const G=p.by+20;s+=`<path d="M-500 ${G+2} H1600" stroke="#fffdf6" stroke-width="6" opacity=".55"/>`;
+    const [fx,fy]=p.flag;s+=`<line x1="${fx}" y1="${fy}" x2="${fx}" y2="${fy-84}" stroke="${OL}" stroke-width="5"/><path d="M${fx+2} ${fy-84} L${fx+42} ${fy-66} L${fx+2} ${fy-46}Z" fill="${H('flag')?'#8a62c0':'#f2c94c'}" ${st}/>`;
+    s+=person({...p.b,style:'bob',hair:'#2a1c14',top:'#f4a6b8',bottom:'#5a7a9a',arms:'wave',view:'front',hacc:`<circle cx="-11" cy="-136" r="8.5" fill="#fff" fill-opacity=".15" stroke="#3a2a20" stroke-width="2.4"/><circle cx="11" cy="-136" r="8.5" fill="#fff" fill-opacity=".15" stroke="#3a2a20" stroke-width="2.4"/>`});
+    p.bx.forEach((x,i)=>s+=sBall(x,p.by,20,[.28,.45,.65,1][i]));
+    s+=person({...p.k,style:'short',hair:'#1e1612',top:'#5a7ac0',bottom:'#fffdf6',shoe:'#e0584a',arms:'point',view:'side'});
+    s+=person({...p.f,style:'short',hair:'#5a3420',top:'#f2b43a',bottom:'#3a4a6a',shoe:'#3a2a20',arms:'down',view:'side',tilt:10});
+    s+=fArrow(p.m[0],p.m[2],p.m[1],p.m[2],GRN,10)+tag(...p.ml,'운동 방향',21,'#0f6a46');
+    s+=H('fric')?fArrow(p.fr[1],p.fr[2],p.fr[0],p.fr[2],RED,11):fArrow(...[p.fr[0],p.fr[2],p.fr[1],p.fr[2]],RED,11);s+=tag(...p.fl,H('fname')?'탄성력':'마찰력',22,'#b8332a');
+    s+=pup(...p.dog,{flip:true,collar:H('collar')?'#4a9ad0':'#d8574a'});
+    const a=HEAD(p.k),b=HEAD(p.f),c=HEAD(p.b);s+=bubble(...p.bB,H('net')?'알짜힘이 있으면 운동은 그대로!':'알짜힘이 있으면 운동이 변해!',c[0],c[1]-8,21)+bubble(...p.bK,'공을 받아!',a[0],a[1]-8,20)+bubble(...p.bF,H('slow')?'공이 점점 빨라져!':'공이 점점 느려져!',b[0],b[1]-6,21);
+    return s+GRAIN;}
+},
+{ title:'탁구공 실험실 — 힘의 방향과 운동', level:2,
+  P(L){return L.port?{fl:800,c:[[18,20],[302,20],[160,252]],clk:[80,360],pl:[520,400],boy:{x:82,y:985,s:.95},girl:{x:518,y:985,s:.95,flip:true},dk:[150,450,850,975],cat:[300,975],bB:[180,560],bG:[405,660]}
+                     :{fl:490,c:[[45,34],[362,34],[679,34]],clk:[500,325],pl:[70,470],boy:{x:200,y:590,s:.98},girl:{x:800,y:590,s:.98,flip:true},dk:[300,700,460,588],cat:[500,588],bB:[245,322],bG:[755,322]}},
+  D:[
+    {id:'clock',at:p=>[...p.clk,36],t:'벽에 걸린 시계가 사라졌어요.'},
+    {id:'beaker',at:p=>[p.dk[1]-34,p.dk[2]-24,28],t:'비커에 담긴 물의 색이 바뀌었어요.'},
+    {id:'cat',at:p=>[p.cat[0]-2,p.cat[1]-24,46],t:'잠자는 고양이의 털색이 바뀌었어요.'},
+    {id:'fan',at:p=>[p.dk[0]+42,p.dk[2]-38,26],t:'휴대용 선풍기의 색이 바뀌었어요.'},
+    {id:'pin',at:p=>[...lp(p.girl,-29,-161),28],t:'소녀의 머리 리본 색이 바뀌었어요.'},
+    {id:'a0',at:p=>[p.c[0][0]+40,p.c[0][1]+66,30],t:'첫 번째 카드의 힘 화살표가 반대예요. 공이 점점 빨라지려면 운동 방향과 같은 방향으로 힘을 받아야 해요.',sci:1},
+    {id:'a1',at:p=>[p.c[1][0]+122,p.c[1][1]+62,30],t:'두 번째 카드의 힘 화살표가 위를 향해요. 공은 힘을 받은 쪽(아래쪽)으로 휘어져요.',sci:1},
+    {id:'t1',at:p=>[p.c[1][0]+138,p.c[1][1]+193,22,80],t:"두 번째 카드의 '운동 방향이 변한다'가 '운동 방향이 그대로다'로 바뀌었어요. 운동 방향과 수직으로 힘을 받으면 운동 방향이 변해요.",sci:1},
+    {id:'bub',at:p=>[...p.bG,28,128],t:"말풍선의 '둘 다 변해'가 '안 변해'로 바뀌었어요. 비스듬한 방향으로 힘을 받으면 속력과 운동 방향이 모두 변해요.",sci:1},
+    {id:'bubB',at:p=>[...p.bB,28,120],t:"말풍선의 '속력'이 '방향'으로 바뀌었어요. 운동 방향과 나란하게 힘을 받으면 속력이 변해요.",sci:1}
+  ],
+  draw(d,L){const H=k=>d.has(k),p=this.P(L),st=STK();let s=GDEFS+skyRect('m2',p.fl,['#24455c','#2f5a70','#3f7084']);
+    s+=`<rect x="-500" y="${p.fl}" width="2100" height="1200" fill="#a87e58" ${st}/>`;for(let i=0;i<12;i++)s+=`<path d="M-500 ${p.fl+26+i*34} H1600" stroke="#8f6844" stroke-width="2" opacity=".6"/>`;
+    for(const x of [-150,1030])s+=`<rect x="${x}" y="70" width="120" height="${p.fl-70}" fill="#8a6448" ${st}/>${[0,1,2].map(i=>`<rect x="${x+10}" y="${86+i*125}" width="100" height="105" fill="#6b4a32"/><rect x="${x+20}" y="${146+i*125}" width="18" height="45" fill="#e0584a" ${st}/><rect x="${x+40}" y="${136+i*125}" width="16" height="55" fill="#4a9ad0" ${st}/><rect x="${x+58}" y="${150+i*125}" width="20" height="41" fill="#f2c94c" ${st}/>`).join('')}`;
+    const cols=['#e0784a','#3f8fb0','#7a62b0'],nm=['나란한 방향의 힘','수직 방향의 힘','비스듬한 방향의 힘'],tx=['속력이 변한다',H('t1')?'운동 방향이 그대로다':'운동 방향이 변한다','속력과 방향이 모두 변한다'];
+    p.c.forEach(([x,y],i)=>{const ly=y+98;s+=`<rect x="${x}" y="${y}" width="276" height="212" rx="14" fill="#fff9ea" ${st}/><path d="M${x+1} ${y+38} V${y+14} Q${x+1} ${y+1} ${x+14} ${y+1} H${x+262} Q${x+275} ${y+1} ${x+275} ${y+14} V${y+38}Z" fill="${cols[i]}"/>${label(x+138,y+27,nm[i],21,'#fffdf6')}<path d="M${x+14} ${ly} H${x+262}" stroke="${OL}" stroke-width="1.6" stroke-dasharray="6 5" opacity=".7"/>`;
+      if(i===0){[28,66,122,202].forEach((a,k)=>s+=pBall(x+a,ly,12,[.4,.6,.8,1][k]));s+=(H('a0')?fArrow(x+64,y+66,x+18,y+66,RED,8):fArrow(x+18,y+66,x+64,y+66,RED,8))+fArrow(x+130,y+66,x+212,y+66,GRN,8)+label(x+41,y+134,'힘',18,'#b8332a')+label(x+172,y+134,'운동 방향',18,'#0f6a46')}
+      else{const o=i===2;[24,72,120].forEach((a,k)=>s+=pBall(x+a,ly,12,[.4,.6,.8][k]));s+=pBall(x+(o?168:154),ly+(o?32:28),12)+pBall(x+(o?232:188),ly+(o?70:56),12);s+=fArrow(x+20,y+66,x+78,y+66,GRN,8)+label(x+52,y+134,'운동 방향',18,'#0f6a46');
+        s+=o?fArrow(x+90,y+48,x+114,y+80,RED,8):(H('a1')?fArrow(x+120,y+82,x+120,y+44,RED,8):fArrow(x+120,y+44,x+120,y+82,RED,8));s+=label(x+(o?130:142),y+62,'힘',18,'#b8332a')+(o?fArrow(x+190,ly+16,x+242,ly+47,GRN,8):fArrow(x+178,ly+14,x+218,ly+47,GRN,8))}
+      s+=label(x+138,y+200,'→ '+tx[i],i===2?19:20,'#3b2a20')});
+    const [kx,ky]=p.clk;if(!H('clock'))s+=`<circle cx="${kx}" cy="${ky}" r="34" fill="#fffdf6" stroke="${OL}" stroke-width="5"/><path d="M${kx} ${ky} V${ky-24} M${kx} ${ky} l15 8" stroke="${OL}" stroke-width="4" stroke-linecap="round"/>`;
+    const [px,py]=p.pl;s+=`<path d="M${px} ${py-30} q-34 -30 -30 -70 q26 14 30 66 q-4 -60 4 -84 q20 30 -2 86 q8 -48 34 -58 q4 34 -34 62z" fill="#5aa860" ${st}/><path d="M${px-24} ${py-32} h48 l-7 40 h-34Z" fill="#d8784a" ${st}/>`;
+    const [x1,x2,dy,df]=p.dk;s+=`<path d="M${x1+22} ${dy+8} V${df} M${x2-22} ${dy+8} V${df}" stroke="${OL}" stroke-width="17"/><path d="M${x1+22} ${dy+8} V${df} M${x2-22} ${dy+8} V${df}" stroke="#8a6448" stroke-width="13"/><rect x="${x1}" y="${dy}" width="${x2-x1}" height="18" rx="4" fill="#d8a868" ${st}/>`;
+    s+=`<rect x="${x1+72}" y="${dy-12}" width="${x2-x1-140}" height="12" rx="3" fill="#e8dcc0" ${st}/>`+pBall(x1+112,dy-24,13)+`<path d="M${x1+64} ${dy-46} h24 M${x1+68} ${dy-37} h26 M${x1+64} ${dy-28} h20" stroke="#dff4ff" stroke-width="3" stroke-linecap="round"/>`;
+    const fc=H('fan')?'#8ad0b0':'#f2a0b0';s+=`<rect x="${x1+20}" y="${dy-46}" width="28" height="18" rx="6" fill="${fc}" ${st}/><path d="M${x1+34} ${dy-28} V${dy}" stroke="${OL}" stroke-width="7"/><ellipse cx="${x1+50}" cy="${dy-37}" rx="7" ry="19" fill="${fc}" ${st}/>`;
+    const bx=x2-34;s+=`<path d="M${bx-17} ${dy-24} H${bx+17} V${dy-4} Q${bx+17} ${dy} ${bx+13} ${dy} H${bx-13} Q${bx-17} ${dy} ${bx-17} ${dy-4}Z" fill="${H('beaker')?'#e8a63a':'#4ab0d8'}"/><path d="M${bx-22} ${dy-46} h5 V${dy-4} q0 4 4 4 h26 q4 0 4 -4 V${dy-46} h5" fill="none" stroke="#eafaff" stroke-width="3"/>`;
+    const [cx,cy]=p.cat,cf=H('cat')?'#8a90a8':'#f0983a';s+=`<path d="M${cx+38} ${cy-10} q34 0 26 -24" stroke="${OL}" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M${cx+38} ${cy-10} q34 0 26 -24" stroke="${cf}" stroke-width="7.5" fill="none" stroke-linecap="round"/><ellipse cx="${cx+10}" cy="${cy-18}" rx="42" ry="19" fill="${cf}" ${st}/><path d="M${cx-42} ${cy-40} l2 -18 l12 10Z M${cx-16} ${cy-46} l11 -12 l5 17Z" fill="${cf}" ${st}/><circle cx="${cx-24}" cy="${cy-28}" r="21" fill="${cf}" ${st}/><path d="M${cx-37} ${cy-30} q5 5 10 0 M${cx-21} ${cy-30} q5 5 10 0" stroke="${OL}" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M${cx-27} ${cy-21} l3 3 l3 -3" stroke="${OL}" stroke-width="2" fill="none"/>`;
+    const coat=`<path d="M-18 -90 L0 -66 L18 -90" stroke="#b8c8d8" stroke-width="3" fill="none"/>`;
+    s+=person({...p.boy,style:'short',hair:'#2b2018',top:'#fffdf6',bottom:'#4a5a7a',shoe:'#5a4a3a',arms:'point',view:'side',acc:coat});
+    s+=person({...p.girl,style:'pony',hair:'#4a2c1c',top:'#fffdf6',bottom:'#8a5a7a',shoe:'#a8433a',arms:'point',view:'side',acc:coat,hacc:`<path d="M-29 -161 L-52 -178 L-50 -146Z M-29 -161 L-6 -178 L-8 -146Z" fill="${H('pin')?'#3f8fe0':'#e8485a'}" ${st}/><circle cx="-29" cy="-161" r="6.5" fill="${H('pin')?'#3f8fe0':'#e8485a'}" ${st}/>`});
+    const a=HEAD(p.boy),b=HEAD(p.girl);s+=bubble(...p.bB,H('bubB')?'나란히 밀면 방향이 변해!':'나란히 밀면 속력이 변해!',a[0],a[1]-8,20)+bubble(...p.bG,H('bub')?'비스듬히 밀면 안 변해!':'비스듬히 밀면 둘 다 변해!',b[0],b[1]-8,20);
+    return s+GRAIN;}
+},
+{ title:'신나는 놀이공원 — 운동 분류하기', level:3,
+  P(L){return L.port?{hz:360,hz2:700,wh:[150,190,112,352],tw:[440,50,352],ca:[150,700,1],co:[440,700,.92],s:[[150,362],[440,362],[150,708],[440,708]],sw:210,A:{x:92,y:985,s:.88},B:{x:508,y:985,s:.88,flip:true},bA:[148,800],bB:[452,800],bal:[300,945],moon:[300,90]}
+                     :{hz:350,hz2:0,wh:[140,200,128,372],tw:[370,40,372],ca:[585,372,.98],co:[845,372,1],s:[[140,378],[370,378],[585,378],[845,378]],sw:196,A:{x:75,y:594,s:.76},B:{x:925,y:594,s:.76,flip:true},bA:[300,486],bB:[690,486],bal:[500,580],moon:[500,70]}},
+  D:[
+    {id:'cabin',at:p=>[p.wh[0]+p.wh[2],p.wh[1]+12,26],t:'대관람차 칸 하나의 색이 바뀌었어요.'},
+    {id:'star',at:p=>[p.tw[0],p.tw[1]-2,24],t:'자이로 드롭 꼭대기의 별이 사라졌어요.'},
+    {id:'horse',at:p=>[p.ca[0],p.ca[1]-54*p.ca[2],30],t:'회전목마 가운데 말의 색이 바뀌었어요.'},
+    {id:'car',at:p=>[p.co[0]-108*p.co[2],p.co[1]-92*p.co[2],30],t:'롤러코스터 열차의 색이 바뀌었어요.'},
+    {id:'balloon',at:p=>[p.bal[0]+24,p.bal[1]-74,24],t:'풍선 하나가 사라졌어요.'},
+    {id:'arrow',at:p=>[p.tw[0]+38,(p.tw[1]+p.tw[2])/2+32,38],t:'자이로 드롭의 운동 방향 화살표 옆, 중력 화살표가 위를 향해요! 떨어질 때는 운동 방향과 나란한 아래쪽으로 중력을 받아 속력이 점점 빨라져요.',sci:1},
+    {id:'s1',at:p=>[p.s[1][0],p.s[1][1]+44,24,60],t:"자이로 드롭 안내판의 '속력이 변해'가 '방향이 변해'로 바뀌었어요. 자이로 드롭은 떨어질 때 속력이 변하는 운동을 해요.",sci:1},
+    {id:'s2',at:p=>[p.s[2][0],p.s[2][1]+44,24,60],t:"회전목마 안내판의 '방향이 변해'가 '속력이 변해'로 바뀌었어요. 회전목마는 운동 방향이 변하는 운동을 해요.",sci:1},
+    {id:'s3',at:p=>[p.s[3][0],p.s[3][1]+44,24,60],t:"롤러코스터 안내판의 '둘 다 변해'가 '둘 다 그대로'로 바뀌었어요. 롤러코스터는 속력과 운동 방향이 모두 변해요.",sci:1},
+    {id:'bub',at:p=>[...p.bA,28,104],t:"말풍선의 '방향'이 '속력'으로 바뀌었어요. 대관람차는 운동 방향과 수직으로 힘을 받아 운동 방향이 변해요.",sci:1}
+  ],
+  draw(d,L){const H=k=>d.has(k),p=this.P(L),st=STK();let s=GDEFS+skyRect('m3',p.hz+40,['#2a2560','#7a4a96','#f09a80']);
+    s+=stars(31,70,-300,-250,1700,480)+`<circle cx="${p.moon[0]}" cy="${p.moon[1]}" r="${L.port?26:30}" fill="url(#gMoon)"/>`;
+    s+=hills(p.hz,'#4f6a6a',L.port?'#5d7a62':'#c79a74')+pine(-70,p.hz+50,1.1).replaceAll('#f4f8ff','#4f8672')+tree(1165,p.hz+50,1);
+    if(L.port)s+=`<path d="M-500 712 Q300 690 1600 712 V1700 H-500Z" fill="#c79a74" stroke="${OL}" stroke-width="2"/>`;
+    // 대관람차
+    const [wx,wy,wr,wb]=p.wh,cc=['#e0584a','#f2c94c','#4a9ad0','#6ab06a','#e88ab0','#f28a3a','#8a62c0','#7ad0c8'];
+    s+=`<path d="M${wx} ${wy} L${wx-62} ${wb} M${wx} ${wy} L${wx+62} ${wb}" stroke="${OL}" stroke-width="12"/><path d="M${wx} ${wy} L${wx-62} ${wb} M${wx} ${wy} L${wx+62} ${wb}" stroke="#dfe3f0" stroke-width="8"/><circle cx="${wx}" cy="${wy}" r="${wr}" fill="none" stroke="${OL}" stroke-width="9"/><circle cx="${wx}" cy="${wy}" r="${wr}" fill="none" stroke="#ffd9a0" stroke-width="5"/><circle cx="${wx}" cy="${wy}" r="${wr*.55}" fill="none" stroke="#ffd9a0" stroke-width="3"/>`;
+    for(let i=0;i<8;i++){const a=i*Math.PI/4;s+=`<path d="M${wx} ${wy} L${(wx+wr*Math.cos(a)).toFixed(1)} ${(wy+wr*Math.sin(a)).toFixed(1)}" stroke="#ffd9a0" stroke-width="3"/>`}
+    for(let i=0;i<8;i++){const a=i*Math.PI/4,x=wx+wr*Math.cos(a),y=wy+wr*Math.sin(a);s+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path d="M-17 4 h34 v13 q0 9 -9 9 h-16 q-9 0 -9 -9z" fill="${i===0&&H('cabin')?'#6ab06a':cc[i]}" ${st}/><path d="M-19 5 Q0 -14 19 5Z" fill="#fffdf6" ${st}/><circle r="3.5" fill="${OL}"/></g>`}
+    s+=`<circle cx="${wx}" cy="${wy}" r="13" fill="#e0584a" ${st}/>`;
+    // 자이로 드롭
+    const [tx,t1,t2]=p.tw,mid=(t1+t2)/2-30;s+=`<rect x="${tx-13}" y="${t1+18}" width="26" height="${t2-t1-18}" fill="#c8d0e4" ${st}/>`;for(let y=t1+24;y<t2-20;y+=26)s+=`<path d="M${tx-12} ${y} l24 20 M${tx+12} ${y} l-24 20" stroke="#7f8ab0" stroke-width="2.4"/>`;
+    s+=`<path d="M${tx-26} ${t1+18} h52 l-9 -14 h-34Z" fill="#8a62c0" ${st}/>`;if(!H('star'))s+=starShape(tx,t1-6,12,'#ffe48a');
+    s+=`<rect x="${tx-44}" y="${mid-14}" width="88" height="24" rx="9" fill="#e0584a" ${st}/>`+[-31,-10,11,32].map(x=>`<circle cx="${tx+x}" cy="${mid-24}" r="9" fill="#f6d6bb" ${st}/><path d="M${tx+x-9} ${mid-26} q9 -14 18 0z" fill="#3a2618"/><path d="M${tx+x} ${mid+10} v13" stroke="#3a4a7a" stroke-width="6" stroke-linecap="round"/>`).join('');
+    const a1=mid+32,a2=mid+92;s+=H('arrow')?fArrow(tx+34,a2,tx+34,a1,RED,10):fArrow(tx+34,a1,tx+34,a2,RED,10);s+=tag(tx+68,mid+70,'중력',20,'#b8332a')+fArrow(tx-34,a1,tx-34,a2,GRN,10)+tag(tx-70,mid+70,'운동',20,'#0f6a46');
+    // 회전목마
+    const [mx,my,ms]=p.ca,horse=(x,y,c)=>`<path d="M${x} ${y-62} V${y+34}" stroke="${OL}" stroke-width="5"/><path d="M${x} ${y-62} V${y+34}" stroke="#ffd166" stroke-width="2.6"/><path d="M${x-15} ${y+6} l-6 17 M${x-8} ${y+8} l2 16 M${x+11} ${y+8} l-3 16 M${x+15} ${y+4} l10 14" stroke="${OL}" stroke-width="5" stroke-linecap="round"/><path d="M${x-20} ${y-2} Q${x-18} ${y-13} ${x+6} ${y-10} L${x+14} ${y-28} L${x+20} ${y-32} L${x+32} ${y-18} L${x+28} ${y-13} L${x+22} ${y-16} L${x+18} ${y+4} Q${x} ${y+14} ${x-20} ${y-2}Z" fill="${c}" ${st}/><path d="M${x+13} ${y-30} q-12 6 -10 20" stroke="#e8a63a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M${x-20} ${y-2} q-12 2 -10 14" stroke="#e8a63a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M${x-9} ${y-12} h13 l-2 9 h-9z" fill="#e0584a"/>`;
+    s+=`<g transform="translate(${mx} ${my}) scale(${ms})"><rect x="-92" y="-122" width="184" height="104" fill="#ffe9b8"/><rect x="-16" y="-122" width="32" height="106" fill="#f4c0c8" ${st}/>${horse(-60,-48,'#fffdf6')}${horse(0,-60,H('horse')?'#6a8ad0':'#d89a6a')}${horse(60,-48,'#fffdf6')}<ellipse cx="0" cy="-12" rx="104" ry="14" fill="#c8583f" ${st}/><path d="M-106 -120 L0 -198 L106 -120Z" fill="#e8708a" ${st}/><path d="M-60 -120 L0 -198 L-20 -120Z M20 -120 L0 -198 L60 -120Z" fill="#fff6e2"/><path d="M-106 -120 ${[0,1,2,3,4,5,6,7].map(()=>'q13 22 26.5 0').join(' ')}Z" fill="#f2c94c" ${st}/><circle cx="0" cy="-202" r="7" fill="#f2c94c" ${st}/></g>`;
+    // 롤러코스터
+    const [qx,qy,qs]=p.co;const rail='M-160 -70 C-130 -70 -100 -76 -78 -88 C-40 -112 -10 -30 40 -24 A70 70 0 1 0 -20 -72 C-24 -30 40 -14 80 -40 C110 -62 116 -160 160 -170';
+    const rl='M-150 -66 Q-96 -84 -70 -44 T10 -22 C100 -14 104 -168 20 -170 C-62 -168 -58 -16 34 -22 C96 -28 100 -128 158 -132';
+    s+=`<g transform="translate(${qx} ${qy}) scale(${qs})">${[[-140,-68],[-104,-68],[-66,-38],[104,-76],[142,-128]].map(([x,y])=>`<path d="M${x} ${y} V0" stroke="${OL}" stroke-width="7"/><path d="M${x} ${y} V0" stroke="#dfe3f0" stroke-width="4"/>`).join('')}<path d="${rl}" stroke="${OL}" stroke-width="13" fill="none"/><path d="${rl}" stroke="#4ac0c8" stroke-width="8.5" fill="none"/>`;
+    s+=`<g transform="translate(-108 -80) rotate(10)">${[-28,0,28].map((x,i)=>`<circle cx="${x}" cy="-20" r="8" fill="#f6d6bb" ${st}/><path d="M${x-8} -22 q8 -13 16 0z" fill="${['#3a2618','#8a4a2a','#1e1612'][i]}"/><path d="M${x-12} -14 h24 v10 q0 7 -7 7 h-10 q-7 0 -7 -7z" fill="${H('car')?'#6ab06a':'#e0584a'}" ${st}/>`).join('')}</g></g>`;
+    // 안내판
+    const S=[['대관람차','방향이 변해','#8a5ab0'],['자이로 드롭',H('s1')?'방향이 변해':'속력이 변해','#c8583f'],['회전목마',H('s2')?'속력이 변해':'방향이 변해','#8a5ab0'],['롤러코스터',H('s3')?'둘 다 그대로':'둘 다 변해','#2f7f9a']];
+    p.s.forEach((q,i)=>s+=signBox(q[0],q[1],p.sw,...S[i]));
+    const [bx,by]=p.bal;[[-24,-66,'#e0584a'],[24,-74,'#f2c94c'],[0,-92,'#4a9ad0']].forEach(([a,b,c],i)=>{if(i===1&&H('balloon'))return;s+=`<path d="M${bx+a} ${by+b+18} Q${bx+a*.4} ${by-20} ${bx} ${by}" stroke="${OL}" stroke-width="2" fill="none"/><ellipse cx="${bx+a}" cy="${by+b}" rx="17" ry="20" fill="${c}" ${st}/><ellipse cx="${bx+a-6}" cy="${by+b-7}" rx="4" ry="6" fill="#fff" opacity=".6"/>`});s+=`<rect x="${bx-13}" y="${by-4}" width="26" height="16" rx="4" fill="#a8683a" ${st}/>`;
+    s+=person({...p.A,style:'braid',hair:'#5a3420',top:'#f2c94c',bottom:'#5a7a9a',shoe:'#a8433a',dress:true,arms:'wave',view:'back',hacc:`<circle cx="0" cy="-122" r="6" fill="#e05a6a" ${st}/>`});
+    s+=person({...p.B,style:'short',hair:'#1e1612',top:'#6ab0a0',bottom:'#4a4a6a',shoe:'#5a4a3a',arms:'up',view:'tq',hacc:`<path d="M-31 -158 Q0 -200 31 -158Z" fill="#e0584a" ${st}/><path d="M12 -162 Q42 -168 52 -155 Q30 -153 10 -156Z" fill="#b8433a" ${st}/>`});
+    const q1=L.port?lp(p.A,6,-186):lp(p.A,38,-134),q2=L.port?lp(p.B,-24,-184):lp(p.B,40,-130);
+    const BB=L.port?bubble:sideBubble;s+=BB(...p.bA,H('bub')?'대관람차는 속력이 변해!':'대관람차는 방향이 변해!',q1[0],q1[1],L.port?18:20)+BB(...p.bB,'롤러코스터 또 타자!',q2[0],q2[1],L.port?16:20);
+    return s+GRAIN;}
+},
+{ title:'가만히 있는 물체 — 힘의 평형', level:4,
+  P(L){return L.port?{fl:480,win:[300,75],pic:[70,90],bk:[150,335,545],tk:[455,350,410],boy:{x:175,y:975,s:1.02},girl:{x:492,y:975,s:1,flip:true},cat:[350,975],bB:[190,665],bG:[480,700],lamp:[540,60],h:76}
+                     :{fl:470,win:[500,95],pic:[180,95],bk:[160,325,545],tk:[545,318,378],boy:{x:775,y:588,s:1},girl:{x:355,y:590,s:.98},cat:[930,588],bB:[800,232],bG:[355,225],lamp:[880,60],h:76}},
+  D:[
+    {id:'pic',at:p=>[...p.pic,40],t:'액자 속 그림이 산에서 바다로 바뀌었어요.'},
+    {id:'moon',at:p=>[p.win[0]+34,p.win[1]-20,28],t:'창밖의 초승달이 사라졌어요.'},
+    {id:'beak',at:p=>[p.tk[0]-20,p.tk[1]-60,30],t:'오리가 쓰고 있던 빨간 모자가 사라졌어요.'},
+    {id:'cat',at:p=>[p.cat[0]+34,p.cat[1]-28,24],t:'고양이의 꼬리가 사라졌어요.'},
+    {id:'leaf',at:p=>[...AP(p,0,-4),28],t:'빨간 사과가 초록 사과로 바뀌었어요.'},
+    {id:'bookUp',at:p=>[p.bk[0],p.bk[1]-50,36],t:'책상 면이 책을 떠받치는 힘의 화살표가 아래를 향해요! 이 힘은 중력과 반대인 위쪽으로 작용해서 힘의 평형을 이뤄요.',sci:1},
+    {id:'duck',at:p=>[p.tk[0]+44,p.tk[1]-76,26,8],t:"오리를 떠받치는 '부력'이 '마찰력'으로 바뀌었어요. 물 위에 떠 있는 장난감에는 부력과 중력이 작용해 평형을 이뤄요.",sci:1},
+    {id:'len',at:p=>[...AP(p,8,48),42],t:'사과의 중력 화살표가 짧아졌어요. 힘의 평형을 이루는 두 힘은 크기가 같아서 화살표 길이도 같아야 해요.',sci:1},
+    {id:'bubB',at:p=>[...p.bB,28,120],t:"말풍선의 '힘의 평형'이 '중력이 없어'로 바뀌었어요. 가만히 있는 물체에도 중력은 작용해요. 다른 힘과 평형을 이룰 뿐이에요.",sci:1},
+    {id:'bubG',at:p=>[...p.bG,28,66],t:"말풍선의 '알짜힘은 0'이 '알짜힘은 5 N'으로 바뀌었어요. 힘의 평형이면 알짜힘은 0이에요.",sci:1}
+  ],
+  draw(d,L){const H=k=>d.has(k),p=this.P(L),st=STK(),h=p.h;let s=GDEFS+skyRect('m4',p.fl,['#3a3560','#54497a','#7a6690']);
+    for(let x=-480;x<1600;x+=60)s+=`<path d="M${x} -500 V${p.fl}" stroke="#fff" stroke-width="2" opacity=".06"/>`;
+    s+=`<rect x="-500" y="${p.fl}" width="2100" height="1300" fill="#b98a62" ${st}/><rect x="-500" y="${p.fl-12}" width="2100" height="14" fill="#fff1d4" ${st}/>`;for(let i=0;i<14;i++)s+=`<path d="M-500 ${p.fl+34+i*38} H1600" stroke="#9a6f4a" stroke-width="2" opacity=".6"/>`;
+    s+=`<ellipse cx="${L.port?300:500}" cy="${L.port?965:578}" rx="${L.port?270:430}" ry="${L.port?46:28}" fill="#c8586a" stroke="${OL}" stroke-width="2"/><ellipse cx="${L.port?300:500}" cy="${L.port?965:578}" rx="${L.port?235:390}" ry="${L.port?34:19}" fill="none" stroke="#ffd9a0" stroke-width="4"/>`;
+    const [wx,wy]=p.win;s+=`<rect x="${wx-74}" y="${wy-60}" width="148" height="120" fill="#16204a" stroke="${OL}" stroke-width="2"/>`+stars(41,18,wx-68,wy-54,136,108)+(H('moon')?'':`<path d="M${wx+38} ${wy-38} a20 20 0 1 0 14 34 a24 24 0 0 1 -14 -34z" fill="#ffe9a8"/>`)+`<path d="M${wx-74} ${wy-60} h148 v120 h-148z M${wx} ${wy-60} v120 M${wx-74} ${wy} h148" fill="none" stroke="#fff1d4" stroke-width="8"/><path d="M${wx-74} ${wy-60} h148 v120 h-148z" fill="none" stroke="${OL}" stroke-width="1.6"/>`;
+    const [ix,iy]=p.pic;s+=`<rect x="${ix-46}" y="${iy-36}" width="92" height="72" fill="${H('pic')?'#bfe8f6':'#cfeaf0'}" stroke="#d8a24a" stroke-width="9"/>`+(H('pic')?`<path d="M${ix-41} ${iy+2} q10 -8 20 0 t20 0 t20 0 t20 0 V${iy+31} H${ix-41}Z" fill="#2f8fc0"/><path d="M${ix-4} ${iy-4} v-22 l20 20z" fill="#fffdf6" stroke="${OL}"/>`:`<path d="M${ix-41} ${iy+31} L${ix-12} ${iy-20} L${ix+8} ${iy+8} L${ix+20} ${iy-8} L${ix+41} ${iy+31}Z" fill="#5a9a5a" stroke="${OL}"/>`);
+    for(const x of [-120,1100])s+=`<path d="M${x} ${p.fl-30} q-50 -50 -44 -120 q38 30 44 110 q-6 -100 8 -140 q34 60 0 140 q14 -80 54 -90 q4 60 -54 100z" fill="#4d9a5a" ${st}/><path d="M${x-34} ${p.fl-34} h68 l-10 60 h-48Z" fill="#d8784a" ${st}/>`;
+    const [lx,ly]=p.lamp;s+=`<path d="M${lx} -500 V${ly}" stroke="${OL}" stroke-width="4"/><circle cx="${lx}" cy="${ly+34}" r="95" fill="url(#gHalo)" opacity=".6"/><circle cx="${lx}" cy="${ly+30}" r="12" fill="#fff3c0"/><path d="M${lx-38} ${ly+30} Q${lx-30} ${ly-6} ${lx} ${ly-6} Q${lx+30} ${ly-6} ${lx+38} ${ly+30}Z" fill="#f2b43a" ${st}/>`;
+    const table=(x,y,w,f)=>`<path d="M${x-w/2+16} ${y+8} V${f} M${x+w/2-16} ${y+8} V${f}" stroke="${OL}" stroke-width="16"/><path d="M${x-w/2+16} ${y+8} V${f} M${x+w/2-16} ${y+8} V${f}" stroke="#a8764a" stroke-width="12"/><rect x="${x-w/2}" y="${y}" width="${w}" height="16" rx="4" fill="#e0b070" ${st}/>`;
+    const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="7" fill="#fffdf6" stroke="${OL}" stroke-width="2.5"/>`;
+    // 책
+    const [bx,by,bf]=p.bk;s+=table(bx,by+16,240,bf)+`<rect x="${bx-62}" y="${by-16}" width="124" height="32" rx="5" fill="#3f9a7a" ${st}/><rect x="${bx-58}" y="${by-3}" width="116" height="13" fill="#fffdf6" stroke="${OL}" stroke-width="1.4"/><path d="M${bx-54} ${by+2} h108 M${bx-54} ${by+6} h108" stroke="#c8c0b0" stroke-width="1.4"/>`;
+    s+=H('bookUp')?fArrow(bx,by-h,bx,by-10,BLU,12):fArrow(bx,by-6,bx,by-h,BLU,12);s+=fArrow(bx,by+6,bx,by+h,RED,12)+dot(bx,by)+tag(bx,by-h-14,'책상 면이 떠받치는 힘',19,'#1f5f9f')+tag(bx+42,by+h-4,'중력',22,'#b8332a');
+    // 오리
+    const [tx,ty,tb]=p.tk;s+=table(tx,tb+24,230,bf);const duck=`<path d="M${tx-22} ${ty-14} Q${tx+20} ${ty-22} ${tx+46} ${ty-24} Q${tx+44} ${ty+22} ${tx+2} ${ty+22} Q${tx-38} ${ty+22} ${tx-36} ${ty-4}Z" fill="#f2c94c" ${st}/><circle cx="${tx-20}" cy="${ty-32}" r="21" fill="#f2c94c" ${st}/><path d="M${tx-38} ${ty-38} L${tx-56} ${ty-31} L${tx-38} ${ty-25}Z" fill="#f0803a" ${st}/><circle cx="${tx-25}" cy="${ty-37}" r="3.6" fill="#2a1c13"/>`;
+    s+=duck+(H('beak')?'':`<path d="M${tx-40} ${ty-46} Q${tx-38} ${ty-78} ${tx-18} ${ty-78} Q${tx+2} ${ty-78} ${tx+1} ${ty-46}Z" fill="#e0383e" ${st}/><rect x="${tx-46}" y="${ty-50}" width="53" height="9" rx="4" fill="#fffdf6" ${st}/><circle cx="${tx-18}" cy="${ty-80}" r="7" fill="#fffdf6" ${st}/>`)+`<path d="M${tx-94} ${ty+2} q12 -7 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t20 0 V${tb+22} H${tx-94}Z" fill="#4ab0e0" opacity=".62"/><rect x="${tx-96}" y="${ty-42}" width="192" height="${tb+24-ty+42}" rx="6" fill="#dff4ff" fill-opacity=".12" stroke="#eafaff" stroke-width="5"/>`;
+    s+=fArrow(tx+8,ty-6,tx+8,ty-h-10,BLU,12)+fArrow(tx+8,ty+6,tx+8,ty+h+10-4,RED,12)+dot(tx+8,ty)+tag(tx+48,ty-h+8,H('duck')?'마찰력':'부력',22,'#1f5f9f')+tag(tx+52,ty+h-10,'중력',22,'#b8332a');
+    // 사과를 든 소년
+    s+=person({...p.boy,style:'short',hair:'#2b2018',top:'#f2a63a',bottom:'#4a5a7a',shoe:'#5a4a3a',arms:'point',view:'tq'});
+    const [ax,ay]=AP(p,0,0),r=20;s+=`<path d="M${ax} ${ay-r*.7} C${ax-r*1.5} ${ay-r*1.3} ${ax-r*1.2} ${ay+r} ${ax} ${ay+r*.9} C${ax+r*1.2} ${ay+r} ${ax+r*1.5} ${ay-r*1.3} ${ax} ${ay-r*.7}Z" fill="${H('leaf')?'#7fc03a':'#d8402f'}" ${st}/><path d="M${ax-9} ${ay-r*.8} q-2 -8 -5 -10" stroke="${OL}" stroke-width="3" fill="none"/>`+`<path d="M${ax+8} ${ay-19} q2 -14 20 -12 q-4 14 -20 12z" fill="#3f8a3a" ${st}/>`;
+    s+=fArrow(ax,ay-6,ax,ay-h,BLU,12)+(H('len')?fArrow(ax,ay+6,ax,ay+44,RED,12):fArrow(ax,ay+6,ax,ay+h,RED,12))+dot(ax,ay)+tag(ax+34,ay-h-14,'손이 떠받치는 힘',19,'#1f5f9f')+tag(ax+42,ay+h-4,'중력',22,'#b8332a');
+    s+=person({...p.girl,style:'bob',hair:'#4a2c1c',top:'#7ac0b0',bottom:'#5a4a7a',shoe:'#a8433a',dress:true,arms:'point',view:'side',hacc:`<path d="M-6 -176 l12 -8 v16z M-6 -176 l-12 -8 v16z" fill="#e05a6a" ${st}/>`});
+    const [cx,cy]=p.cat;if(!H('cat'))s+=`<path d="M${cx+18} ${cy-6} Q${cx+48} ${cy-20} ${cx+36} ${cy-50}" stroke="${OL}" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M${cx+18} ${cy-6} Q${cx+48} ${cy-20} ${cx+36} ${cy-50}" stroke="#6a6a78" stroke-width="7.5" fill="none" stroke-linecap="round"/>`;
+    s+=`<ellipse cx="${cx}" cy="${cy-16}" rx="24" ry="19" fill="#6a6a78" ${st}/><path d="M${cx-19} ${cy-46} l3 -18 l12 12Z M${cx+5} ${cy-52} l11 -12 l3 18Z" fill="#6a6a78" ${st}/><circle cx="${cx}" cy="${cy-40}" r="19" fill="#6a6a78" ${st}/><ellipse cx="${cx-7}" cy="${cy-42}" rx="4" ry="5" fill="#f2d36a"/><ellipse cx="${cx+7}" cy="${cy-42}" rx="4" ry="5" fill="#f2d36a"/><circle cx="${cx-7}" cy="${cy-42}" r="1.8" fill="#111"/><circle cx="${cx+7}" cy="${cy-42}" r="1.8" fill="#111"/>`;
+    const a=HEAD(p.boy),b=HEAD(p.girl);s+=bubble(...p.bB,H('bubB')?'중력이 없어서 가만히 있어!':'힘의 평형이라 가만히 있어!',a[0]-4,a[1]-6,20)+bubble(...p.bG,H('bubG')?'알짜힘은 5 N!':'알짜힘은 0!',b[0],b[1]-8,20);
+    return s+GRAIN;}
+},
+{ title:'다이빙 도전 — 알짜힘과 운동 상태', level:5,
+  P(L){return L.port?{w:690,pf:[330,205],A:{x:128,y:330,s:.86},ax:205,B:[355,420,.8,128],C:[500,560,.8,176],bd:[415,95],par:[0,0,0],co:{x:110,y:975,s:.95},bC:[262,752],ring:[455,860],fl:[330,935],deck:'M-500 900 H200 Q250 910 250 1000 V1700 H-500Z',bird:[70,130],sp:[500,690]}
+                     :{w:450,pf:[205,240],A:{x:160,y:205,s:.86},ax:245,B:[415,215,.8,128],C:[575,335,.8,176],bd:[815,75],par:[950,560,1],co:{x:855,y:578,s:.95},bC:[782,292],ring:[350,540],fl:[180,560],deck:'M1600 500 H760 Q700 512 690 600 V1700 H1600Z',bird:[620,70],sp:[575,450]}},
+  D:[
+    {id:'cap',at:p=>p.pf[0]>300?[500,250,50]:[660,162,48],t:'하늘의 구름 하나가 사라졌어요.'},
+    {id:'ring',at:p=>[p.ring[0],p.ring[1],42],t:'튜브의 줄무늬 색이 바뀌었어요.'},
+    {id:'bird',at:p=>[...p.bird,26],t:'갈매기가 사라졌어요.'},
+    {id:'whistle',at:p=>[...lp(p.co,2,-84),20],t:'코치 선생님의 호루라기가 사라졌어요.'},
+    {id:'float',at:p=>[p.fl[0]+60,p.fl[1],20],t:'레인 줄에 달린 부표 하나의 색이 바뀌었어요.'},
+    {id:'up',at:p=>[p.ax,p.A.y-105,36],t:'다이빙대가 선수를 떠받치는 힘이 아래를 향해요! 서 있을 때는 위쪽으로 떠받치는 힘과 아래쪽 중력이 평형을 이뤄요.',sci:1},
+    {id:'fall',at:p=>[p.B[0]+8,p.B[1]+66,36],t:'떨어지는 선수의 중력 화살표가 위를 향해요! 중력은 언제나 아래쪽(지구 중심 방향)으로 작용해요.',sci:1},
+    {id:'nm',at:p=>[p.C[0]+58,p.C[1]+52,26,4],t:"'중력'이 '부력'으로 바뀌었어요. 물에 닿기 전 떨어지는 선수를 아래로 당기는 힘은 중력이에요.",sci:1},
+    {id:'board',at:p=>[p.bd[0],p.bd[1]+30,22,120],t:"안내판의 '떨어질 때 : 0이 아님'이 '떨어질 때 : 0'으로 바뀌었어요. 떠받치는 힘이 사라지면 알짜힘이 0이 아니에요.",sci:1},
+    {id:'bub',at:p=>[...p.bC,28,110],t:"말풍선의 '변해'가 '그대로'로 바뀌었어요. 떨어질 때는 알짜힘이 0이 아니어서 선수의 운동 상태가 변해요.",sci:1}
+  ],
+  draw(d,L){const H=k=>d.has(k),p=this.P(L),st=STK(),w=p.w;let s=GDEFS+skyRect('m5',w+10,['#3f86c8','#8fcdea','#f6ecd0']);
+    s+=(H('cap')?'':L.port?cloud(500,270,.6):cloud(660,180,.55))+(L.port?cloud(90,480,.55):cloud(330,110,.6))+cloud(-90,150,.8)+cloud(1090,220,.9);
+    s+=`<path d="M-500 ${w} V${w-46} Q-300 ${w-86} -120 ${w-50} T200 ${w-54} T520 ${w-48} T860 ${w-56} T1200 ${w-48} T1600 ${w-50} V${w}Z" fill="#6aa860" stroke="${OL}" stroke-width="2"/><rect x="-500" y="${w-18}" width="2100" height="20" fill="#fff1d4" ${st}/>`;
+    const [gx,gy]=p.bird;if(!H('bird'))s+=`<path d="M${gx-26} ${gy-8} Q${gx-12} ${gy-20} ${gx} ${gy} Q${gx+12} ${gy-20} ${gx+26} ${gy-8} Q${gx+12} ${gy-8} ${gx} ${gy+9} Q${gx-12} ${gy-8} ${gx-26} ${gy-8}Z" fill="#fffdf6" ${st}/>`;
+    s+=`<defs><linearGradient id="gw" gradientUnits="userSpaceOnUse" x1="0" y1="${w}" x2="0" y2="${w+320}"><stop offset="0" stop-color="#5ac4e8"/><stop offset="1" stop-color="#1f6aa8"/></linearGradient></defs><rect x="-500" y="${w}" width="2100" height="1500" fill="url(#gw)" ${st}/>`;
+    const r=mulberry(6);for(let i=0;i<46;i++){const x=-250+r()*1500,y=w+16+r()*320,l=16+r()*30;s+=`<path d="M${x.toFixed(0)} ${y.toFixed(0)} q${(l/4).toFixed(0)} -5 ${(l/2).toFixed(0)} 0 t${(l/2).toFixed(0)} 0" stroke="#dff6ff" stroke-width="2.6" fill="none" opacity=".6" stroke-linecap="round"/>`}
+    // 레인 줄·튜브
+    const [fx,fy]=p.fl;s+=`<path d="M-500 ${fy} H${L.port?1100:705}" stroke="#fffdf6" stroke-width="3"/>`;for(let i=-9;i<(L.port?6:9);i++)s+=`<rect x="${fx+i*60-13}" y="${fy-8}" width="26" height="16" rx="8" fill="${i===1&&H('float')?'#6ab06a':(i%2?'#e0483e':'#fffdf6')}" ${st}/>`;
+    const [rx,ry]=p.ring;s+=`<ellipse cx="${rx}" cy="${ry}" rx="46" ry="25" fill="none" stroke="${OL}" stroke-width="23"/><ellipse cx="${rx}" cy="${ry}" rx="46" ry="25" fill="none" stroke="#fffdf6" stroke-width="19"/><ellipse cx="${rx}" cy="${ry}" rx="46" ry="25" fill="none" stroke="${H('ring')?'#8a62c0':'#f28a3a'}" stroke-width="19" stroke-dasharray="24 24"/>`;
+    // 다이빙대
+    const [py,pw]=p.pf;s+=`<path d="M60 ${py} V${w+40} M130 ${py} V${w+40}" stroke="${OL}" stroke-width="17"/><path d="M60 ${py} V${w+40} M130 ${py} V${w+40}" stroke="#e8ecf4" stroke-width="13"/>`;for(let y=py+44;y<w+20;y+=34)s+=`<path d="M66 ${y} H124" stroke="${OL}" stroke-width="6"/><path d="M66 ${y} H124" stroke="#c0c8d8" stroke-width="3"/>`;
+    s+=`<rect x="-500" y="${py}" width="${500+pw-22}" height="17" rx="5" fill="#e0584a" ${st}/><path d="M-500 ${py-66} H70 V${py} M20 ${py-66} V${py} M-60 ${py-66} V${py} M-150 ${py-66} V${py}" stroke="#e8ecf4" stroke-width="7" fill="none"/><path d="M-500 ${py-66} H70 V${py} M20 ${py-66} V${py}" stroke="${OL}" stroke-width="1.4" fill="none"/>`;
+    const suit={top:'#26324a',bottom:'#26324a'},cap=c=>`<path d="M-32 -146 Q-34 -186 0 -184 Q34 -186 32 -146 Q0 -162 -32 -146Z" fill="${c}" ${st}/>`;
+    s+=person({...p.A,style:'short',hair:'#2b2018',...suit,shoe:'#f6d6bb',arms:'up',view:'front',hacc:cap('#e0483e')});
+    const ax=p.ax,cy=p.A.y-66,u=74;s+=(H('up')?fArrow(ax,cy-u,ax,cy-8,BLU,12):fArrow(ax,cy-6,ax,cy-u,BLU,12))+fArrow(ax,cy+6,ax,cy+u,RED,12)+`<circle cx="${ax}" cy="${cy}" r="7" fill="#fffdf6" stroke="${OL}" stroke-width="2.5"/>`+tag(ax+70,cy-u+14,'떠받치는 힘',20,'#1f5f9f')+tag(ax+40,cy+u-6,'중력',22,'#b8332a');
+    // 떨어지는 선수
+    s+=`<path d="M${ax+16} ${py-10} Q${p.B[0]-10} ${p.B[1]-150} ${p.C[0]} ${p.C[1]-110}" stroke="#fffdf6" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round" fill="none" opacity=".9"/>`;
+    s+=flying(...p.B,{style:'short',hair:'#2b2018',...suit,shoe:'#f6d6bb',arms:'up',view:'side',hacc:cap('#e0483e')});
+    const bx=p.B[0]+8,b1=p.B[1]+32,b2=p.B[1]+104;s+=(H('fall')?fArrow(bx,b2,bx,b1,RED,12):fArrow(bx,b1,bx,b2,RED,12))+tag(bx+40,b2-6,'중력',22,'#b8332a');
+    s+=flying(...p.C,{style:'short',hair:'#2b2018',...suit,shoe:'#f6d6bb',arms:'up',view:'side',hacc:cap('#e0483e')});
+    const cx=p.C[0]+58;s+=fArrow(p.C[0]+26,p.C[1]-30,p.C[0]+26,p.C[1]+42,RED,12)+tag(cx+4,p.C[1]+60,H('nm')?'부력':'중력',22,'#b8332a');
+    const [qx,qy]=p.sp;s+=`<ellipse cx="${qx}" cy="${qy+20}" rx="52" ry="9" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/><ellipse cx="${qx}" cy="${qy+20}" rx="28" ry="5" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>`;
+    // 안내판
+    const [dx,dy]=p.bd;s+=`<rect x="${dx-158}" y="${dy-56}" width="316" height="112" rx="14" fill="#26324a" ${st}/><rect x="${dx-150}" y="${dy-48}" width="300" height="96" rx="9" fill="none" stroke="#ffd166" stroke-width="2"/>${label(dx,dy-20,'선수에게 작용하는 알짜힘',20,'#ffd166')}${label(dx,dy+10,'서 있을 때 : 0',21,'#dff4ff')}${label(dx,dy+38,H('board')?'떨어질 때 : 0':'떨어질 때 : 0이 아님',21,'#ffd0c0')}`;
+    // 코치
+    s+=`<path d="${p.deck}" fill="#e8d4b0" ${st}/>`;const [ux,uy,uk]=p.par;if(uk)s+=`<path d="M${ux+30} ${uy+20} V${uy-190}" stroke="${OL}" stroke-width="9"/><path d="M${ux+30} ${uy+20} V${uy-190}" stroke="#fffdf6" stroke-width="5"/><path d="M${ux-50} ${uy-150} Q${ux+30} ${uy-250} ${ux+110} ${uy-150}Z" fill="#e0584a" ${st}/><path d="M${ux-2} ${uy-150} Q${ux+8} ${uy-200} ${ux+30} ${uy-200} Q${ux+52} ${uy-200} ${ux+62} ${uy-150}Z" fill="#fffdf6" ${st}/>`;
+    s+=person({...p.co,style:'pony',hair:'#4a2c1c',top:'#f2f4fa',bottom:'#3a6a9a',shoe:'#fffdf6',arms:L.port?'wave':'point',flip:!L.port,view:'tq',acc:`<path d="M-9 -110 L2 -90 L10 -110" stroke="#e0483e" stroke-width="2.6" fill="none"/>`+(H('whistle')?'':`<circle cx="2" cy="-82" r="11" fill="#f2a02c" ${st}/><rect x="2" y="-93" width="20" height="10" fill="#f2a02c" ${st}/>`)});
+    const h=lp(p.co,0,-184);s+=bubble(...p.bC,H('bub')?'떨어지면 운동은 그대로!':'떨어지면 운동이 변해!',h[0],h[1],20);
+    return s+GRAIN;}
+}
+];
+/* 소년 손 위의 사과 위치 */
+function AP(p,dx,dy){const q=lp(p.boy,54,-130);return [q[0]+6+dx,q[1]-24+dy]}
+
+SETS.u5b=LIST;
+})();
+let SCENES=SETS.u5a;
 
 /* ---------- 기기별 화면 맞춤 ---------- */
 function curLayout(){const r=$('imgs').getBoundingClientRect();const a=(r.width-12)/Math.max(1,(r.height-12));
@@ -694,12 +944,25 @@ try{ if(FIREBASE_CONFIG.databaseURL){ firebase.initializeApp(FIREBASE_CONFIG); d
 $('modeTag').textContent = db ? '' : '체험 모드 · 서버 미연결 (랭킹은 이 기기에서만)';
 
 function today(){const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
-const UNIT='u5a';                     // 7단원 게임과 기록이 섞이지 않게 하는 구분 이름
+let UNIT='u5a';
+const UNITS={u5a:{n:'1. 여러 가지 힘',e:'🍎',pic:4,d:'힘의 평형 · 중력 · 탄성력 · 마찰력 · 부력'},u5b:{n:'2. 힘과 물체의 운동',e:'🎡',pic:2,d:'속력 변화 · 운동 방향 · 힘의 평형 · 알짜힘'}};
 function roomOf(c){return today()+'_'+c+'_'+UNIT}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
 
 /* ---------- 전체화면 ---------- */
 $('fsBtn').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.()};
+
+/* ---------- 중단원 고르기 ---------- */
+function setUnit(u){UNIT=u;SCENES=SETS[u];const U=UNITS[u];$('lgSub').textContent=`${U.e} 5단원 힘의 작용 · ${U.n}`}
+setUnit('u5a');
+$('ucards').innerHTML=Object.entries(UNITS).map(([k,U])=>`<button class="ucard" data-u="${k}"><div class="up"><svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice"><svg width="1000" height="600" viewBox="0 0 1000 600" overflow="hidden">${SETS[k][U.pic].draw(new Set(),{port:false,vb:[0,0,1000,600]})}</svg></svg></div><div class="un">${U.n}</div><div class="ud">${U.d}</div></button>`).join('');
+$('ucards').querySelectorAll('.ucard').forEach(b=>b.onclick=()=>{setUnit(b.dataset.u);show('login')});
+$('unitBtn').onclick=()=>show('units');
+/* 다른 중단원에서 기다리는 학생에게 알려 주기: 선생님이 3분 안에 연 판이 저쪽에 있으면 옮기기 단추가 떠요 */
+let othRef=null,OTH={};const othUnit=()=>UNIT==='u5a'?'u5b':'u5a';
+function watchOther(){if(!db)return;if(othRef)othRef.off();OTH={};const u=othUnit();othRef=db.ref('spotctl/'+today()+'_'+G.cls+'_'+u);othRef.on('value',s=>{OTH=s.val()||{};if($('intro').classList.contains('on'))gate()})}
+function offerMove(){const m=$('iMove'),on=db&&G.rounds.length===0&&G.ctl.round<=G.ri&&OTH.round>0&&serverNow()-OTH.startAt<18e4;m.style.display=on?'':'none';if(on)m.textContent=`선생님은 '${UNITS[othUnit()].n}' 진행 중 → 옮기기`}
+$('iMove').onclick=()=>{const u=othUnit();db.ref(`spotdiff/${G.room}/${G.key}`).update({online:false}).catch(()=>{});G.key='';$('iMove').style.display='none';setUnit(u);enter()};
 
 /* ---------- 로그인 ---------- */
 function makePicks(el,n,cb){for(let i=1;i<=n;i++){const b=document.createElement('button');b.className='pick';b.textContent=i;b.onclick=()=>{el.querySelectorAll('.pick').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');cb(i)};el.appendChild(b)}}
@@ -712,7 +975,7 @@ const svKey=()=>'spotsv_'+G.room+'_'+G.key;
 function packRound(r){return {c:r.chosen,f:[...r.found],m:r.misses,g:r.gain,b:r.bonus,r:r.ri,L:r.L||null,p:r.ph||'',l:Math.round((r.left||0)*10)/10}}
 function unpackRound(o){const sc=SCENES[o.r];if(!sc||!o.c.every(id=>sc.D.some(d=>d.id===id)))throw 0;const L=o.L||curLayout();return {chosen:o.c,found:new Set(o.f),misses:o.m,gain:o.g,bonus:o.b,ri:o.r,L,dl:diffsOf(sc,L),ph:o.p,left:o.l}}
 function packAll(){return JSON.stringify({t:serverNow(),game:G.game,s:G.score,ri:G.ri,rs:G.rounds.map(packRound),cur:G.st==='play'&&G.cur&&G.rounds.length===G.ri?packRound({...G.cur,ri:G.ri}):null})}
-function saveHere(sv){if(!G.key)return;try{localStorage.setItem(svKey(),sv||packAll());localStorage.setItem('spotlast',JSON.stringify({room:G.room,cls:G.cls,num:G.num,t:Date.now()}))}catch(e){}}
+function saveHere(sv){if(!G.key)return;try{localStorage.setItem(svKey(),sv||packAll());localStorage.setItem('spotlast',JSON.stringify({room:G.room,cls:G.cls,num:G.num,u:UNIT,t:Date.now()}))}catch(e){}}
 function saveBoth(){const sv=packAll();saveHere(sv);if(db)db.ref(`spotdiff/${G.room}/${G.key}/sv`).set(sv).catch(()=>{})}
 function readHere(){try{return localStorage.getItem(svKey())}catch(e){return null}}
 function newest(list){let best=null;for(const x of list){if(!x)continue;try{const o=JSON.parse(x);if(o&&o.game===G.game&&Array.isArray(o.rs)&&(o.rs.length||o.cur||o.s>0)&&(!best||o.t>best.t))best=o}catch(e){}}return best}
@@ -732,7 +995,7 @@ async function enter(){
   entering=false;chk();
   if(!sv){join(null);return}
   const n=sv.rs.length,done=n>=SCENES.length;
-  $('rsWho').textContent=`${G.cls}반 ${G.num}번`;
+  $('rsWho').textContent=`${G.cls}반 ${G.num}번 · ${UNITS[UNIT].n}`;
   $('rsWhat').textContent=done?`다섯 판을 모두 마쳤어요 · ${sv.s}점`:`${sv.cur?sv.cur.r+1+'판을 하던 중':(n?n+'판까지 마침':'1판 시작 전')} · ${sv.s}점`;
   $('rsWarn').textContent=(db&&rec&&rec.online&&!readHere())?'⚠️ 다른 기기에서 하고 있는 번호예요. 내 번호가 맞나요?':'';
   $('rsGo').textContent=done?'결과 보기 ▶':'이어서 하기 ▶';
@@ -749,7 +1012,7 @@ function join(sv){
     else if(n>sv.ri){G.ri=n;G.cur=G.rounds[n-1]}
     else if(sv.cur){G.cur=unpackRound(sv.cur);G.ri=sv.cur.r;go=resumeRound}
   }catch(e){G.score=0;G.ri=0;G.rounds=[];G.cur=null;go=goIntro}
-  listenLB(G.room);
+  listenLB(G.room);watchOther();
   if(db){
     const key=G.key,room=G.room,me=db.ref(`spotdiff/${room}/${key}`);
     if(connRef)connRef.off();connRef=db.ref('.info/connected');let was=false;
@@ -772,15 +1035,15 @@ addEventListener('beforeunload',e=>{if(G.key&&G.rounds.length<SCENES.length&&(G.
 addEventListener('pagehide',()=>{if(G.key)saveHere()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.key)saveBoth()});
 /* 방금(10분 안에) 하던 학생이면 반·번호를 다시 고르지 않아도 바로 물어봐요 */
-setTimeout(()=>{try{const l=JSON.parse(localStorage.getItem('spotlast')||'null');if(l&&!G.cls&&Date.now()-l.t<6e5&&l.room===roomOf(l.cls)&&localStorage.getItem('spotsv_'+l.room+'_n'+l.num)){
-  $('clsGrid').children[l.cls-1].click();$('numGrid').children[l.num-1].click();
+setTimeout(()=>{try{const l=JSON.parse(localStorage.getItem('spotlast')||'null');if(l&&!G.cls&&Date.now()-l.t<6e5&&(l.u?SETS[l.u]:0)&&(setUnit(l.u),l.room===roomOf(l.cls))&&localStorage.getItem('spotsv_'+l.room+'_n'+l.num)){
+  show('login');$('clsGrid').children[l.cls-1].click();$('numGrid').children[l.num-1].click();
   const o=JSON.parse(localStorage.getItem('spotsv_'+l.room+'_n'+l.num));if(o&&(o.rs.length||o.cur))enter()}}catch(e){}},300);
 function onCtl(){
   if(G.ctl.game!==G.game){G.game=G.ctl.game;G.playing=false;G.phase='';G.st='wait';G.cur=null;clearInterval(G.iv);Music.end();clearTimeout(startTimer);G.score=0;G.ri=0;G.rounds=[];$('count').style.display='none';$('doneStudy').style.display='none';goIntro();return}
   if($('intro').classList.contains('on'))gate();
 }
 function gate(){
-  clearTimeout(startTimer);
+  clearTimeout(startTimer);offerMove();
   if(!db){$('iWait').textContent='';$('iStart').style.display='';return}
   const need=G.ri+1,c=G.ctl;
   if(c.round>=need){
@@ -825,7 +1088,7 @@ function goIntro(){
   $('iTitle').textContent=sc.title;
   $('iRules').innerHTML=`<div>👀 먼저 <b>원본 그림</b>을 <b>${STUDY_SEC}초</b> 동안 기억해요.</div><div>✏️ 그다음 <b>달라진 그림</b>에서 다른 곳 <b>5개</b>에 ${penXsvg('1.5em')} ⏱ <b>${ROUND_SEC}초</b></div><div>✔ 찾으면 <b>+${FIND_PTS[G.ri]}점</b> &nbsp; ✘ 틀리면 <b>−${MISS_PTS}점</b></div><div>🎁 5곳 다 찾으면 <b>남은 시간 × ${BONUS_PER_SEC}점</b></div>`
     +xTipHTML();
-  $('iMy').textContent=`${G.cls}반 ${G.num}번 · 지금까지 ${G.score}점`;
+  $('iMy').textContent=`${UNITS[UNIT].n} · ${G.cls}반 ${G.num}번 · 지금까지 ${G.score}점`;
   G.st='wait';pushScore(false);
   show('intro'); renderTop(); gate();
 }
@@ -994,7 +1257,7 @@ function updWho(){const u=db&&firebase.auth&&firebase.auth().currentUser;$('bWho
 if(db&&firebase.auth)firebase.auth().onAuthStateChanged(()=>updWho());
 $('bLogin').onclick=()=>{firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>{$('bMsg').textContent='로그인 실패: '+(e.code||e.message)})};
 makePicks($('bClsGrid'),11,c=>{
-  B.cls=c;B.room=roomOf(c);$('bPick').style.display='none';$('bMain').style.display='';$('bTitle').textContent=`👩‍🏫 ${c}반 선생님 화면`;$('bMsg').textContent='';
+  B.cls=c;B.room=roomOf(c);$('bPick').style.display='none';$('bMain').style.display='';$('bTitle').textContent=`👩‍🏫 ${c}반 · ${UNITS[UNIT].n}`;$('bMsg').textContent='';
   if(boardRef){boardRef.off();boardRef=null}if(window._cRef){window._cRef.off();window._cRef=null}
   if(db){boardRef=db.ref('spotdiff/'+B.room);boardRef.on('value',s=>{B.data=s.val()||{};drawBoard()});
     window._cRef=db.ref('spotctl/'+B.room);window._cRef.on('value',s=>{const v=s.val()||{};B.ctl={round:v.round||0,startAt:v.startAt||0,game:v.game||0};drawBoard()})}

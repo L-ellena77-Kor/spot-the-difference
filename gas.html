@@ -341,8 +341,8 @@ const GRAIN=`<rect x="-500" y="-500" width="2000" height="2000" filter="url(#fGr
 /* 인물 (지브리풍): 발끝 (x,y), 머리 가운데는 위로 142*s */
 const HAIR={
  short:h=>({b:'',f:`<path d="M-31 -138 Q-35 -181 0 -179 Q35 -181 31 -138 Q28 -158 17 -162 L13 -150 L6 -161 L-1 -149 L-8 -162 L-16 -150 L-21 -160 Q-29 -156 -31 -138Z" fill="${h}" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>`}),
- bob:h=>({b:`<path d="M-35 -146 Q-39 -186 0 -184 Q39 -186 35 -146 L36 -110 Q23 -106 19 -116 L-19 -116 Q-23 -106 -36 -110Z" fill="${h}" stroke="${OL}" stroke-width="2"/>`,f:`<path d="M-31 -146 Q-30 -181 0 -179 Q30 -181 31 -146 Q26 -160 15 -157 Q10 -166 2 -157 Q-6 -166 -12 -157 Q-24 -161 -31 -146Z" fill="${h}" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>`}),
- braid:h=>({b:`<path d="M-33 -146 Q-37 -184 0 -182 Q37 -184 33 -146 L30 -124 L-30 -124Z" fill="${h}" stroke="${OL}" stroke-width="2"/><g fill="${h}" stroke="${OL}" stroke-width="2"><ellipse cx="27" cy="-112" rx="9" ry="11"/><ellipse cx="29" cy="-95" rx="8" ry="10"/><ellipse cx="30" cy="-80" rx="7" ry="9"/></g>`,f:`<path d="M-31 -144 Q-30 -181 0 -179 Q30 -181 31 -144 Q22 -164 4 -160 Q-14 -168 -31 -144Z" fill="${h}" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>`}),
+ bob:h=>({b:`<path d="M-35 -146 Q-39 -186 0 -184 Q39 -186 35 -146 L36 -112 Q34 -104 20 -107 L-20 -107 Q-34 -104 -36 -112Z" fill="${h}" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>`,f:`<path d="M-35 -124 L-35 -146 Q-39 -186 0 -184 Q39 -186 35 -146 L35 -124 Q28 -128 28 -142 Q27 -157 16 -157 Q9 -166 0 -157 Q-9 -166 -16 -157 Q-27 -157 -28 -142 Q-28 -128 -35 -124Z" fill="${h}" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>`}),
+ braid:h=>({b:`<path d="M-33 -146 Q-37 -184 0 -182 Q37 -184 33 -146 Q34 -124 24 -120 L-24 -120 Q-34 -124 -33 -146Z" fill="${h}" stroke="${OL}" stroke-width="2"/><g fill="${h}" stroke="${OL}" stroke-width="2">${[-1,1].map(k=>`<ellipse cx="${k*29}" cy="-113" rx="8" ry="10"/><ellipse cx="${k*31}" cy="-97" rx="7" ry="9"/><ellipse cx="${k*32}" cy="-83" rx="6" ry="8"/><rect x="${k*32-5}" y="-92" width="10" height="5" rx="2" fill="#e05a6a" stroke-width="1.4"/>`).join('')}</g>`,f:`<path d="M-33 -132 Q-38 -184 0 -182 Q38 -184 33 -132 Q30 -152 16 -160 Q6 -164 0 -171 Q-6 -164 -16 -160 Q-30 -152 -33 -132Z" fill="${h}" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>`}),
  pony:h=>({b:`<path d="M24 -176 Q66 -170 58 -112 Q50 -128 38 -134 Q42 -152 22 -158Z" fill="${h}" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>`,f:`<path d="M-31 -142 Q-32 -183 0 -183 Q32 -183 31 -142 Q27 -160 14 -162 Q8 -170 0 -161 Q-8 -170 -14 -162 Q-26 -160 -31 -142Z" fill="${h}" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>`}),
  gray:h=>({b:`<path d="M-31 -152 Q-38 -136 -31 -122 Q-26 -134 -23 -150Z M31 -152 Q38 -136 31 -122 Q26 -134 23 -150Z" fill="${h}" stroke="${OL}" stroke-width="1.8"/>`,f:`<path d="M-29 -146 Q-33 -184 0 -184 Q33 -184 29 -146 Q26 -162 14 -167 Q0 -171 -14 -167 Q-26 -162 -29 -146Z" fill="${h}" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/><path d="M-14 -176 Q0 -180 14 -176" stroke="#c9c6bd" stroke-width="2" fill="none" stroke-linecap="round"/>`})
 };
@@ -366,7 +366,7 @@ function person(o){
   const eye=(ex,rx)=>`<ellipse cx="${ex}" cy="-136" rx="${rx}" ry="5.8" fill="#2a1c13"/><circle cx="${ex-1.2}" cy="-138.2" r="1.4" fill="#fff"/>`;
   const blush=(cx)=>`<ellipse cx="${cx}" cy="-127" rx="6" ry="3.5" fill="#f0918a" opacity=".45"/>`;
   if(view==='front'){const H=HAIR[style](hair);h+=H.b+ear(-29)+ear(29)+head+H.f+hl+eye(-11,4.2)+eye(11,4.2)+`<path d="M-17 -147 Q-11 -150 -5 -147 M5 -147 Q11 -150 17 -147" stroke="${brow}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M1 -131 L-1 -126 L2 -126" stroke="#c48a6a" stroke-width="1.5" fill="none"/><path d="M-5 -120 Q0 -116 5 -120" stroke="${OL}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`+blush(-18)+blush(18)}
-  else if(view==='tq'){const H=HAIR[style](hair);h+=H.b+ear(-28)+head+`<g transform="translate(6 0)">${H.f}</g>`+hl+eye(-3,3.2)+eye(17,3.9)+`<path d="M-8 -147 Q-3 -150 2 -147 M11 -148 Q17 -151 23 -148" stroke="${brow}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M24 -132 L27 -127 L23 -126" stroke="#c48a6a" stroke-width="1.6" fill="none"/><path d="M9 -120 Q14 -117 19 -120" stroke="${OL}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`+blush(-6)+blush(23)}
+  else if(view==='tq'){const H=HAIR[style](hair);h+=H.b+ear(-29)+head+H.f+hl+eye(-7,3.9)+eye(14,4.1)+`<path d="M-13 -147 Q-7 -150 -1 -147 M8 -147 Q14 -150 20 -147" stroke="${brow}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M5 -131 L7 -126 L4 -126" stroke="#c48a6a" stroke-width="1.5" fill="none"/><path d="M-1 -120 Q4 -116 9 -120" stroke="${OL}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`+blush(-14)+blush(20)}
   else if(view==='side'){
     const S={short:hp('M29 -148 Q26 -182 -2 -180 Q-36 -178 -32 -136 Q-30 -122 -22 -122 L-14 -142 Q6 -158 29 -148Z'),
       bob:hp('M30 -150 Q28 -184 0 -184 Q-37 -184 -36 -140 L-35 -108 Q-22 -103 -14 -112 L-10 -148 Q8 -160 30 -150Z'),
@@ -375,7 +375,7 @@ function person(o){
       gray:hp('M28 -150 Q26 -183 -2 -182 Q-36 -180 -33 -138 Q-31 -118 -22 -116 L-14 -146 Q6 -162 28 -150Z')}[style];
     h+=head+S+`<ellipse cx="-11" cy="-134" rx="4.5" ry="6.5" fill="${skin}" ${st}/><path d="M-12 -137 q-2 3 0 6" stroke="#c48a6a" stroke-width="1.4" fill="none"/>`+`<path d="M27 -138 Q35 -131 28 -126" fill="${skin}" stroke="${OL}" stroke-width="2"/>`+eye(17,3.3)+`<path d="M11 -148 Q17 -151 23 -148" stroke="${brow}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M19 -120 L25 -121" stroke="${OL}" stroke-width="1.8" stroke-linecap="round"/>`+blush(15)}
   else {const B={short:hp('M-31 -136 Q-34 -182 0 -180 Q34 -182 31 -136 Q30 -116 14 -112 L-14 -112 Q-30 -116 -31 -136Z'),
-      bob:hp('M-36 -140 Q-39 -186 0 -184 Q39 -186 36 -140 L36 -106 L-36 -106Z'),
+      bob:hp('M-36 -140 Q-39 -186 0 -184 Q39 -186 36 -140 L36 -114 Q34 -104 20 -105 Q0 -102 -20 -105 Q-34 -104 -36 -114Z'),
       braid:hp('M-33 -140 Q-37 -184 0 -182 Q37 -184 33 -140 Q30 -118 0 -116 Q-30 -118 -33 -140Z')+`<g fill="${hair}" stroke="${OL}" stroke-width="2"><ellipse cx="0" cy="-108" rx="8" ry="10"/><ellipse cx="0" cy="-92" rx="7" ry="9"/><ellipse cx="0" cy="-78" rx="6" ry="8"/></g>`,
       pony:hp('M-31 -138 Q-34 -183 0 -182 Q34 -183 31 -138 Q28 -122 0 -120 Q-28 -122 -31 -138Z')+hp('M-9 -160 Q-16 -120 0 -92 Q16 -120 9 -160Z')+`<circle cx="0" cy="-160" r="6" fill="#e05a6a" stroke="${OL}" stroke-width="1.6"/>`,
       gray:hp('M-31 -136 Q-34 -182 0 -181 Q34 -182 31 -136 Q30 -116 14 -112 L-14 -112 Q-30 -116 -31 -136Z')}[style];
@@ -436,7 +436,7 @@ function cyl(x,y,h,wall,o){const w=124,L=x-w/2,py=y-h,id='cy'+x+'_'+h;let s=`<cl
 function ppos(x,y,h,i){const [u,v]=(h<80?PS:PT)[i];return [x-62+17+u*90,y-h+15+v*(h-31)]}
 function weight(x,y){return pa(`M${x-24} ${y} L${x-19} ${y-24} H${x+19} L${x+24} ${y}Z`,'#e0a63a')+rc(x-6,y-30,12,7,'#e0a63a',2)+label(x,y-5,'추',16,'#3b2a20')}
 function axes(x,y,w,h,xt,yt){return rc(x-62,y-h-46,w+100,h+100,'#fffaf0',12)+ln(`M${x} ${y-h-10} V${y} H${x+w+14}`,OL,3)+arrowHead(x,y-h-14,-Math.PI/2,8,OL)+arrowHead(x+w+18,y,0,8,OL)+label(x+16,y-h-16,yt,18,'#3b2a20','start')+label(x+w+28,y+44,xt,18,'#3b2a20','end')}
-const GOG=(tq)=>{const d=tq?6:0;return `<path d="M-30 -140 H30" stroke="#2b4a7a" stroke-width="5"/><rect x="${-23+d}" y="-148" width="22" height="20" rx="8" fill="#bfeaff" fill-opacity=".45" stroke="#2b6cb0" stroke-width="3.4"/><rect x="${1+d}" y="-148" width="22" height="20" rx="8" fill="#bfeaff" fill-opacity=".45" stroke="#2b6cb0" stroke-width="3.4"/>`};
+const GOG=(tq)=>{const d=tq?4:0;return `<path d="M-30 -140 H30" stroke="#2b4a7a" stroke-width="5"/><rect x="${-23+d}" y="-148" width="22" height="20" rx="8" fill="#bfeaff" fill-opacity=".45" stroke="#2b6cb0" stroke-width="3.4"/><rect x="${1+d}" y="-148" width="22" height="20" rx="8" fill="#bfeaff" fill-opacity=".45" stroke="#2b6cb0" stroke-width="3.4"/>`};
 const wb=(b,t)=>[b[0],b[1],(b[2]||22)*1.1,(t.length*(b[2]||22)*.9+46)/2];
 const say=(p,b,t,dx=0,dy=-4)=>{const h=HEAD(p);return bubble(b[0],b[1],t,h[0]+dx,h[1]+dy,b[2]||22)};
 
@@ -634,9 +634,9 @@ const CHARLES=[
   P(L){return L.port?{gnd:850,hb:[300,330,150],sm:[[95,150,38],[520,190,34]],girl:{x:150,y:975,s:1.15},boy:{x:430,y:978,s:1.15,flip:true},b1:[190,722,19],b2:[482,728,18],bird:[80,470],sock:[555,860],bt:[190,85,18],mill:[60,860,.8]}
                      :{gnd:480,hb:[500,170,125],sm:[[120,130,42],[790,110,36]],girl:{x:250,y:582,s:1.08},boy:{x:770,y:584,s:1.08,flip:true},b1:[215,335,20],b2:[800,345,19],bird:[260,215],sock:[930,520],mill:[60,502,.78]}},
   D:[
-   {id:'fire',at:p=>[p.hb[0],p.hb[1]+p.hb[2]*1.42,36],t:'열기구의 불꽃이 꺼졌어요! 불꽃으로 공기의 온도를 높여야 공기의 부피가 커져요.',sci:1},
+   {id:'fire',at:p=>[p.hb[0],p.hb[1]+p.hb[2]*1.42,36,22],t:'열기구의 불꽃이 꺼졌어요! 불꽃으로 공기의 온도를 높여야 공기의 부피가 커져요.',sci:1},
    {id:'word',at:p=>wb(p.b1,'뜨거운 공기는 부피가 커져!'),t:"말풍선의 '커져'가 '작아져'로 바뀌었어요. 공기가 뜨거워지면 부피가 커져요.",sci:1},
-   {id:'air',at:p=>[p.hb[0]+p.hb[2]*.66,p.hb[1]+p.hb[2]*1.18,34],t:'공기 화살표가 거꾸로예요! 부피가 커진 공기의 일부는 열기구 밖으로 빠져나가요.',sci:1},
+   {id:'air',at:p=>[p.hb[0]+p.hb[2]*.5,p.hb[1]+p.hb[2]*1.14,p.hb[2]*.42],t:'공기 화살표가 거꾸로예요! 부피가 커진 공기의 일부는 아래쪽 입구로 빠져나가요.',sci:1},
    {id:'stripe',at:p=>[p.hb[0],p.hb[1],p.hb[2]*.8,p.hb[2]*.24],t:'큰 열기구 가운데 줄무늬의 색이 바뀌었어요.'},
    {id:'small',at:p=>[p.sm[1][0],p.sm[1][1]+p.sm[1][2]*.5,50],t:'멀리 있던 작은 열기구가 사라졌어요.'},
    {id:'bird',at:p=>[...p.bird,28],t:'날아가던 새가 사라졌어요.'},
@@ -650,7 +650,8 @@ const CHARLES=[
    s+=pa(`M-500 ${g+44} Q100 ${g+4} 600 ${g+34} T1500 ${g+24} V1500 H-500Z`,'#7fbe5c')+grassTufts(12,-300,1300,x=>g+60+7*Math.sin(x/70),'#4d8c41');
    for(let i=0;i<16;i++)s+=`<circle cx="${-80+i*77}" cy="${g+84+(i%3)*(L.port?22:14)}" r="5" fill="${['#fff','#ffd84a','#ff9ab0'][i%3]}" ${ow(1.2)}/>`;
    s+=hotball(hx,hy,hr,['#e8553c','#ffd05a','#e8553c'],{mid:H('stripe')?'#5a8ad8':'#e8553c',fire:H('fire')?0:1});
-   const ar=(sg,inw)=>{const x1=hx+sg*hr*.46,x2=hx+sg*hr*.84,y=hy+hr*1.18;return ln(`M${x1} ${y} H${x2}`,'#2b6cb0',7)+(inw?arrowHead(x1-sg*2,y,sg>0?Math.PI:0,13,'#2b6cb0'):arrowHead(x2+sg*2,y,sg>0?0:Math.PI,13,'#2b6cb0'))};s+=ar(-1,0)+ar(1,H('air'));
+   /* 풍선 안 → 아래 입구 → 바깥으로 휘어 나가는 공기 */
+   const ar=(sg,inw)=>{const X=k=>hx+sg*hr*k,Y=k=>hy+hr*k,d=`M${X(.21)} ${Y(.84)} C${X(.21)} ${Y(1.24)} ${X(.34)} ${Y(1.38)} ${X(.72)} ${Y(1.38)}`,hd=(c,z)=>inw?arrowHead(X(.21),Y(.82),-Math.PI/2,z,c):arrowHead(X(.75),Y(1.38),sg>0?0:Math.PI,z,c);return ln(d,'#fff',12)+hd('#fff',18)+ln(d,'#2b6cb0',7)+hd('#2b6cb0',13)};s+=ar(-1,0)+ar(1,H('air'));
    if(!H('bird'))s+=at(...p.bird,1,pa('M-26 -8 Q-10 -20 0 0 Q10 -20 28 -10 Q12 -6 4 10 L-4 10 Q-12 -4 -26 -8Z','#fffaf0'));
    const [kx,ky]=p.sock;s+=ln(`M${kx} ${ky} V${ky-104}`,'#7a5a40',6);const sf=H('sock')?-1:1;if(sf>0)s+=pa(`M${kx} ${ky-104} L${kx-70} ${ky-98} V${ky-84} L${kx} ${ky-76}Z`,'#ff9f1c')+pa(`M${kx-22} ${ky-102} L${kx-42} ${ky-100.5} V${ky-80} L${kx-22} ${ky-78}Z`,'#fffaf0');else s+=pa(`M${kx-12} ${ky-104} H${kx+14} L${kx+8} ${ky-34} H${kx-6}Z`,'#ff9f1c')+pa(`M${kx-10} ${ky-82} H${kx+12} L${kx+11} ${ky-62} H${kx-8}Z`,'#fffaf0');
    s+=person({...p.girl,style:'pony',hair:'#5a3420',top:'#fffaf0',bottom:'#4c78d8',arms:'point',view:'back'})+person({...p.boy,style:'short',hair:'#2b2018',top:'#6ab0a0',bottom:'#7a5a40',arms:'up',view:'side',back:rc(-34,-106,26,50,H('bag')?'#f2c94c':'#d8574a',9)});
